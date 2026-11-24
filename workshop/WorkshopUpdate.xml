@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  更新已发布的创意工坊项目：
+    cd /d "<游戏目录>\bin\Win64_Shipping_Client"
+    TaleWorlds.MountAndBlade.SteamWorkshop.exe "<本文件绝对路径>"
+  把 ItemId 换成自己的创意工坊 ID（作品页 URL 末尾的数字）。
+-->
+<Tasks>
+  <GetItem>
+    <ItemId Value="0000000000" />
+  </GetItem>
+  <UpdateItem>
+    <ModuleFolder Value="D:\Steam\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\ReSpec" />
+    <ChangeNotes Value="v1.0.0 - first release" />
+    <Tags>
+      <Tag Value="Utility" />
+      <Tag Value="Singleplayer" />
+      <Tag Value="v1.5.7" />
+    </Tags>
+  </UpdateItem>
+</Tasks>

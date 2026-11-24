@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Module xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/BUTR/Bannerlord.XmlSchemas/master/SubModule.xsd">
+  <Id value="ReSpec" />
+  <Name value="ReSpec - 角色洗点 / Character Respec" />
+  <Version value="v1.0.0" />
+  <DefaultModule value="false" />
+  <ModuleCategory value="Singleplayer" />
+  <ModuleType value="Community" />
+  <Url value="https://gitee.com/" />
+  <DependedModules>
+    <DependedModule Id="Native" />
+    <DependedModule Id="SandBoxCore" />
+    <DependedModule Id="Sandbox" />
+  </DependedModules>
+  <SubModules>
+    <SubModule>
+      <Name value="ReSpec" />
+      <DLLName value="ReSpec.dll" />
+      <SubModuleClassType value="ReSpec.SubModule" />
+      <!-- 自带 Harmony，玩家不需要另外安装 Bannerlord.Harmony -->
+      <Assemblies>
+        <Assembly value="0Harmony.dll" />
+      </Assemblies>
+      <Tags />
+    </SubModule>
+  </SubModules>
+</Module>

@@ -1,0 +1,280 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using SandBox.GauntletUI;
+using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.Extensions;
+using TaleWorlds.CampaignSystem.ViewModelCollection.CharacterDeveloper;
+using TaleWorlds.Core;
+using TaleWorlds.Core.ImageIdentifiers;
+using TaleWorlds.Engine.GauntletUI;
+using TaleWorlds.Library;
+using TaleWorlds.ScreenSystem;
+
+namespace ReSpec
+{
+    /// <summary>
+    /// Owns the floating button layer, the confirmation dialog and the refresh of the vanilla
+    /// character developer screen after a re-spec.
+    /// </summary>
+    internal static class RespecPanel
+    {
+        internal const string LayerName = "ReSpecLayer";
+        private const string MovieName = "ReSpecPanel";
+        private const string HarmonyId = "ReSpec.Bannerlord";
+
+        /// <summary>Guards against retrying (and log spamming) every frame if the layer fails.</summary>
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ScreenBase, object> Attempted =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<ScreenBase, object>();
+
+        /// <summary>Adds the button layer to the character screen. Safe to call repeatedly.</summary>
+        internal static void Attach(ScreenBase screen)
+        {
+            try
+            {
+                if (screen == null || !(screen is GauntletCharacterDeveloperScreen))
+                {
+                    return;
+                }
+
+                if (screen.Layers.Any(layer => layer.Name == LayerName))
+                {
+                    return;
+                }
+
+                if (Attempted.TryGetValue(screen, out _))
+                {
+                    return;
+                }
+
+                Attempted.Add(screen, new object());
+
+                var gauntletLayer = new GauntletLayer(LayerName, 2, false);
+                gauntletLayer.InputRestrictions.SetInputRestrictions(true, InputUsageMask.Mouse);
+                gauntletLayer.LoadMovie(MovieName, new ReSpecPanelVM(screen));
+                screen.AddLayer(gauntletLayer);
+
+                Log.Info("ReSpec button layer attached to " + screen.GetType().Name + ".");
+            }
+            catch (Exception exception)
+            {
+                Log.Error("Could not attach the ReSpec layer.", exception);
+            }
+        }
+
+        internal static void OpenInquiry(ScreenBase screen)
+        {
+            try
+            {
+                var developerVm = GetDeveloperVm(screen);
+                var heroVm = developerVm?.CurrentCharacter;
+                var hero = heroVm?.Hero;
+
+                if (hero == null || hero.HeroDeveloper == null)
+                {
+                    Message(Localization.NoHero);
+                    return;
+                }
+
+                var attributePoints = CountRefundableAttributePoints(hero);
+                var focusPoints = CountRefundableFocusPoints(hero);
+
+                if (attributePoints == 0 && focusPoints == 0)
+                {
+                    Message(Localization.NoPoints);
+                    return;
+                }
+
+                var options = new List<InquiryElement>();
+                if (attributePoints > 0)
+                {
+                    options.Add(new InquiryElement("attributes", Localization.OptionAttributes, default(ImageIdentifier),
+                        true, Localization.OptionAttributesHint));
+                }
+
+                if (focusPoints > 0)
+                {
+                    options.Add(new InquiryElement("focus", Localization.OptionFocus, default(ImageIdentifier),
+                        true, Localization.OptionFocusHint));
+                }
+
+                if (attributePoints > 0 && focusPoints > 0)
+                {
+                    options.Add(new InquiryElement("all", Localization.OptionAll, default(ImageIdentifier),
+                        true, Localization.OptionAllHint));
+                }
+
+                var data = new MultiSelectionInquiryData(
+                    Localization.InquiryTitle,
+                    Localization.InquiryDescription,
+                    options,
+                    true,
+                    1,
+                    1,
+                    Localization.Confirm,
+                    Localization.Cancel,
+                    selected => OnOptionSelected(screen, hero, selected),
+                    null);
+
+                MBInformationManager.ShowMultiSelectionInquiry(data, false, false);
+            }
+            catch (Exception exception)
+            {
+                Log.Error("Could not open the ReSpec inquiry.", exception);
+                Message(Localization.Failed);
+            }
+        }
+
+        private static void OnOptionSelected(ScreenBase screen, Hero hero, List<InquiryElement> selected)
+        {
+            try
+            {
+                var choice = selected?.FirstOrDefault()?.Identifier as string;
+                if (string.IsNullOrEmpty(choice))
+                {
+                    return;
+                }
+
+                var refundAttributes = choice == "attributes" || choice == "all";
+                var refundFocus = choice == "focus" || choice == "all";
+
+                Apply(screen, hero, refundAttributes, refundFocus);
+            }
+            catch (Exception exception)
+            {
+                Log.Error("Re-spec failed.", exception);
+                Message(Localization.Failed);
+            }
+        }
+
+        private static void Apply(ScreenBase screen, Hero hero, bool refundAttributes, bool refundFocus)
+        {
+            var developerVm = GetDeveloperVm(screen);
+
+            // Drop any point allocation the player staged but did not confirm, otherwise the
+            // staged values would be applied on top of the re-spec when the screen is closed.
+            if (developerVm != null && developerVm.IsThereAnyChanges())
+            {
+                developerVm.ExecuteReset();
+            }
+
+            var result = RespecEngine.Apply(hero, refundAttributes, refundFocus);
+            Log.Info($"Re-spec applied to {hero.Name}: -{result.RefundedAttributePoints} attribute, -{result.RefundedFocusPoints} focus points.");
+
+            Refresh(screen, hero);
+
+            Message(string.Format(Localization.Done, result.RefundedAttributePoints, result.RefundedFocusPoints));
+        }
+
+        /// <summary>
+        /// Rebuilds the character page from the hero's current values. The vanilla page caches
+        /// attribute values and the "original" unspent points when it is created, so both have
+        /// to be reset before <see cref="CharacterDeveloperHeroItemVM"/> is reinitialised.
+        /// </summary>
+        private static void Refresh(ScreenBase screen, Hero hero)
+        {
+            try
+            {
+                var developerVm = GetDeveloperVm(screen);
+                var heroVm = developerVm?.CurrentCharacter;
+                if (heroVm == null || heroVm.Hero != hero)
+                {
+                    Log.Info("Screen is no longer showing the re-specced hero, skipping UI refresh.");
+                    return;
+                }
+
+                var developer = hero.HeroDeveloper;
+                SetBackingField(heroVm, "<OrgUnspentAttributePoints>k__BackingField", developer.UnspentAttributePoints);
+                SetBackingField(heroVm, "<OrgUnspentFocusPoints>k__BackingField", developer.UnspentFocusPoints);
+                heroVm.UnspentAttributePoints = developer.UnspentAttributePoints;
+                heroVm.UnspentCharacterPoints = developer.UnspentFocusPoints;
+
+                var initialize = AccessTools.Method(typeof(CharacterDeveloperHeroItemVM), "InitializeCharacter", Type.EmptyTypes);
+                if (initialize == null)
+                {
+                    Log.Error("CharacterDeveloperHeroItemVM.InitializeCharacter not found, UI refresh skipped.");
+                    Message(Localization.RefreshFailed);
+                    return;
+                }
+
+                initialize.Invoke(heroVm, null);
+                heroVm.RefreshCharacterValues();
+            }
+            catch (Exception exception)
+            {
+                Log.Error("Could not refresh the character developer screen.", exception);
+                Message(Localization.RefreshFailed);
+            }
+        }
+
+        private static int CountRefundableAttributePoints(Hero hero)
+        {
+            var total = 0;
+            foreach (var attribute in Attributes.All)
+            {
+                var value = hero.GetAttributeValue(attribute);
+                if (value > 1)
+                {
+                    total += value - 1;
+                }
+            }
+
+            return total;
+        }
+
+        private static int CountRefundableFocusPoints(Hero hero)
+        {
+            var developer = hero.HeroDeveloper;
+            var total = 0;
+            foreach (var skill in Skills.All)
+            {
+                var value = developer.GetFocus(skill);
+                if (value > 0)
+                {
+                    total += value;
+                }
+            }
+
+            return total;
+        }
+
+        private static CharacterDeveloperVM GetDeveloperVm(ScreenBase screen)
+        {
+            try
+            {
+                var field = AccessTools.Field(typeof(GauntletCharacterDeveloperScreen), "_dataSource");
+                return field?.GetValue(screen) as CharacterDeveloperVM;
+            }
+            catch (Exception exception)
+            {
+                Log.Error("Could not read the character developer view model.", exception);
+                return null;
+            }
+        }
+
+        private static void SetBackingField(object target, string fieldName, object value)
+        {
+            var field = AccessTools.Field(target.GetType(), fieldName);
+            if (field == null)
+            {
+                Log.Error("Field " + fieldName + " not found on " + target.GetType().Name + ".");
+                return;
+            }
+
+            field.SetValue(target, value);
+        }
+
+        private static void Message(string text)
+        {
+            try
+            {
+                InformationManager.DisplayMessage(new InformationMessage(text));
+            }
+            catch (Exception exception)
+            {
+                Log.Error("Could not display message.", exception);
+            }
+        }
+    }
+}

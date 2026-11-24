@@ -1,0 +1,18 @@
+<Prefab>
+  <Window>
+    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="196" SuggestedHeight="50"
+            HorizontalAlignment="Right" VerticalAlignment="Bottom" MarginRight="40" MarginBottom="18">
+      <Children>
+        <ButtonWidget Id="ReSpecOpenButton" DoNotPassEventsToChildren="true" UpdateChildrenStates="true"
+                      WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="196" SuggestedHeight="50"
+                      HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                      Brush="Popup.Done.Button.NineGrid" Command.Click="ExecuteOpenRespec">
+          <Children>
+            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
+                        Text="@ButtonText" Brush="Popup.Button.Text" />
+          </Children>
+        </ButtonWidget>
+      </Children>
+    </Widget>
+  </Window>
+</Prefab>

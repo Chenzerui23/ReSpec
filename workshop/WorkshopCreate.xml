@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  首次发布到 Steam 创意工坊：
+    cd /d "<游戏目录>\bin\Win64_Shipping_Client"
+    TaleWorlds.MountAndBlade.SteamWorkshop.exe "<本文件绝对路径>"
+  发布前把 ModuleFolder / Image 改成自己机器上的绝对路径。
+-->
+<Tasks>
+  <CreateItem />
+  <UpdateItem>
+    <ModuleFolder Value="D:\Steam\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\ReSpec" />
+    <ItemDescription Value="ReSpec - 角色洗点：在角色加点界面一键退回全部属性点与专精点，重新分配。技能等级与专精保持不变。需要 Harmony 模块。/ Adds a ReSpec button to the character screen that refunds all spent attribute and focus points. Requires Harmony." />
+    <Tags>
+      <Tag Value="Utility" />
+      <Tag Value="Singleplayer" />
+      <Tag Value="v1.5.7" />
+    </Tags>
+    <Image Value="D:\Steam\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\ReSpec\preview.png" />
+    <Visibility Value="Public" />
+  </UpdateItem>
+</Tasks>

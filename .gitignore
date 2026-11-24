@@ -1,0 +1,24 @@
+# Build output
+dist/
+module/bin/
+
+# Local build tooling (SDK, decompiler, reference assemblies, Harmony copy)
+.tools/
+.refs/
+_decompiled/
+
+# IDE
+.vs/
+.idea/
+*.user
+*.suo
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# local decompilation helpers
+/tools/DecompilerApp/
+/tools/dl.js
+
