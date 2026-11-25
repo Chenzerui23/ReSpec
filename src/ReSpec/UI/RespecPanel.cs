@@ -48,14 +48,33 @@ namespace ReSpec
                     return;
                 }
 
+                // Only mount once the screen itself is active, otherwise the new layer would
+                // never be activated (and therefore never rendered).
+                if (!screen.IsActive)
+                {
+                    return;
+                }
+
                 Attempted.Add(screen, new object());
 
                 var gauntletLayer = new GauntletLayer(LayerName, 2, false);
                 gauntletLayer.InputRestrictions.SetInputRestrictions(true, InputUsageMask.Mouse);
-                gauntletLayer.LoadMovie(MovieName, new ReSpecPanelVM(screen));
+                var movie = gauntletLayer.LoadMovie(MovieName, new ReSpecPanelVM(screen));
                 screen.AddLayer(gauntletLayer);
 
-                Log.Info("ReSpec button layer attached to " + screen.GetType().Name + ".");
+                if (!gauntletLayer.IsActive)
+                {
+                    screen.ActivateAllLayers();
+                }
+
+                var root = movie?.Movie?.RootWidget;
+                Log.Info(
+                    "ReSpec layer attached. screenActive=" + screen.IsActive +
+                    " layerActive=" + gauntletLayer.IsActive +
+                    " root=" + (root == null ? "null" : root.GetType().Name) +
+                    " children=" + (root?.Children == null ? -1 : root.Children.Count));
+
+                Message(Localization.ReadyHint);
             }
             catch (Exception exception)
             {

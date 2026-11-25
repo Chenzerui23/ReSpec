@@ -146,6 +146,8 @@ if (-not $sources) { throw "No C# sources found under $project." }
 
 # ---------------------------------------------------------------- compile
 $targetDir = Join-Path $OutputDir 'bin\Win64_Shipping_Client'
+# Start from a clean output folder, otherwise stale binaries could survive an assemble step.
+if (Test-Path -LiteralPath $OutputDir) { Remove-Item -LiteralPath $OutputDir -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $targetDir | Out-Null
 
 $outPath = Join-Path $targetDir 'ReSpec.dll'
@@ -163,6 +165,9 @@ foreach ($reference in $references) { $arguments += "-r:$reference" }
 foreach ($source in $sources) { $arguments += $source }
 
 Write-Host "Compiling $($sources.Count) source file(s)..."
+Write-Host ("  dotnet : " + $Dotnet)
+Write-Host ("  csc    : " + $csc)
+Write-Host ("  out    : " + $outPath)
 & $Dotnet @arguments
 if ($LASTEXITCODE -ne 0) { throw "Compilation failed (csc exit code $LASTEXITCODE)." }
 

@@ -3,6 +3,7 @@ using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using SandBox.GauntletUI;
+using TaleWorlds.InputSystem;
 using TaleWorlds.ScreenSystem;
 
 namespace ReSpec
@@ -10,7 +11,7 @@ namespace ReSpec
     /// <summary>
     /// Harmony entry points. The character developer screen is created by the game state
     /// machine, so the button layer is injected right after the screen is activated (with the
-    /// frame tick as an idempotent safety net).
+    /// frame tick as an idempotent safety net) and F8 acts as a keyboard fallback.
     /// </summary>
     internal static class Hooks
     {
@@ -68,6 +69,18 @@ namespace ReSpec
         private static void OnScreenTick(GauntletCharacterDeveloperScreen __instance)
         {
             RespecPanel.Attach(__instance);
+
+            try
+            {
+                if (Input.IsKeyPressed(InputKey.F8))
+                {
+                    RespecPanel.OpenInquiry(__instance);
+                }
+            }
+            catch (Exception exception)
+            {
+                Log.Error("F8 hotkey handling failed.", exception);
+            }
         }
     }
 }

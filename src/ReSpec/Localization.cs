@@ -27,7 +27,7 @@ namespace ReSpec
         internal const string Cancel = "取消 Cancel";
 
         internal const string NoPoints = "当前角色没有可返还的点数。 (No points to refund.)";
-        internal const string NoHero = "没有找到当前查看的角色。 (No character selected.)";
+        internal const string ReadyHint = "ReSpec 已就绪：点右下角「洗点」或按 F8。(ReSpec ready: button at bottom-right or press F8.)";        internal const string NoHero = "没有找到当前查看的角色。 (No character selected.)";
         internal const string Done = "洗点完成：返还 {0} 属性点、{1} 专精点。 (Refunded {0} attribute / {1} focus points.)";
         internal const string Failed = "洗点失败，详情见 Logs\\ReSpec.log。 (ReSpec failed, see Logs\\ReSpec.log.)";
         internal const string RefreshFailed = "洗点已生效，但界面刷新失败，请重新打开角色界面。 (Applied, but the UI refresh failed - reopen the character screen.)";
