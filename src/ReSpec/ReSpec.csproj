@@ -26,7 +26,6 @@
   <PropertyGroup>
     <!-- Point BANNERLORD_DIR (or -p:BannerlordDir=...) at the game folder. -->
     <BannerlordDir Condition="'$(BannerlordDir)' == ''">$(BANNERLORD_DIR)</BannerlordDir>
-    <HarmonyDll Condition="'$(HarmonyDll)' == ''">$(BannerlordDir)\Modules\Bannerlord.Harmony\bin\Win64_Shipping_Client\0Harmony.dll</HarmonyDll>
   </PropertyGroup>
 
   <Target Name="CheckGamePath" BeforeTargets="ResolveAssemblyReferences">
@@ -70,15 +69,6 @@
       <HintPath>$(BannerlordDir)\Modules\SandBox\bin\Win64_Shipping_Client\SandBox.GauntletUI.dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <Reference Include="0Harmony">
-      <HintPath>$(HarmonyDll)</HintPath>
-      <Private>false</Private>
-    </Reference>
-  </ItemGroup>
-
-  <!-- Ship Harmony inside the module so players do not need Bannerlord.Harmony. -->
-  <ItemGroup Condition="Exists('$(HarmonyDll)')">
-    <None Include="$(HarmonyDll)" Link="0Harmony.dll" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

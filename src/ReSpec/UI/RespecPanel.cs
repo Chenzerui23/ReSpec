@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using HarmonyLib;
+using System.Reflection;
 using SandBox.GauntletUI;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Extensions;
@@ -17,16 +17,27 @@ namespace ReSpec
     /// <summary>
     /// Owns the floating button layer, the confirmation dialog and the refresh of the vanilla
     /// character developer screen after a re-spec.
+    ///
+    /// The mod uses plain reflection and the public screen APIs (no Harmony), so the game does
+    /// not need to load any third party assembly at startup.
     /// </summary>
     internal static class RespecPanel
     {
         internal const string LayerName = "ReSpecLayer";
         private const string MovieName = "ReSpecPanel";
-        private const string HarmonyId = "ReSpec.Bannerlord";
+
+        private const BindingFlags InstanceNonPublic = BindingFlags.Instance | BindingFlags.NonPublic;
+        private const BindingFlags InstanceAll = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
 
         /// <summary>Guards against retrying (and log spamming) every frame if the layer fails.</summary>
         private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ScreenBase, object> Attempted =
             new System.Runtime.CompilerServices.ConditionalWeakTable<ScreenBase, object>();
+
+        private static FieldInfo _dataSourceField;
+        private static bool _dataSourceFieldResolved;
+
+        /// <summary>True while the character screen is on top; used to skip work elsewhere.</summary>
+        internal static bool IsCharacterScreenOpen => ScreenManager.TopScreen is GauntletCharacterDeveloperScreen;
 
         /// <summary>Adds the button layer to the character screen. Safe to call repeatedly.</summary>
         internal static void Attach(ScreenBase screen)
@@ -209,7 +220,7 @@ namespace ReSpec
                 heroVm.UnspentAttributePoints = developer.UnspentAttributePoints;
                 heroVm.UnspentCharacterPoints = developer.UnspentFocusPoints;
 
-                var initialize = AccessTools.Method(typeof(CharacterDeveloperHeroItemVM), "InitializeCharacter", Type.EmptyTypes);
+                var initialize = typeof(CharacterDeveloperHeroItemVM).GetMethod("InitializeCharacter", InstanceAll, null, Type.EmptyTypes, null);
                 if (initialize == null)
                 {
                     Log.Error("CharacterDeveloperHeroItemVM.InitializeCharacter not found, UI refresh skipped.");
@@ -262,8 +273,17 @@ namespace ReSpec
         {
             try
             {
-                var field = AccessTools.Field(typeof(GauntletCharacterDeveloperScreen), "_dataSource");
-                return field?.GetValue(screen) as CharacterDeveloperVM;
+                if (!_dataSourceFieldResolved)
+                {
+                    _dataSourceFieldResolved = true;
+                    _dataSourceField = typeof(GauntletCharacterDeveloperScreen).GetField("_dataSource", InstanceNonPublic);
+                    if (_dataSourceField == null)
+                    {
+                        Log.Error("Field _dataSource not found on GauntletCharacterDeveloperScreen.");
+                    }
+                }
+
+                return _dataSourceField?.GetValue(screen) as CharacterDeveloperVM;
             }
             catch (Exception exception)
             {
@@ -274,7 +294,7 @@ namespace ReSpec
 
         private static void SetBackingField(object target, string fieldName, object value)
         {
-            var field = AccessTools.Field(target.GetType(), fieldName);
+            var field = target.GetType().GetField(fieldName, InstanceNonPublic);
             if (field == null)
             {
                 Log.Error("Field " + fieldName + " not found on " + target.GetType().Name + ".");

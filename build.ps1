@@ -6,17 +6,17 @@
     The script compiles src\ReSpec\**\*.cs with the Roslyn compiler that ships inside the
     .NET SDK and links against the assemblies of an installed Mount & Blade II: Bannerlord.
 
+    ReSpec does not use Harmony: it only relies on the public MBSubModuleBase.OnApplicationTick
+    hook and the public screen APIs, so the built module has no third party dependencies.
+
     Requirements:
       * .NET SDK 6/8/9 (only for csc.dll; no NuGet restore is performed)
       * .NET Framework 4.7.2 reference assemblies
-      * Mount & Blade II Bannerlord (v1.5.x) and the Bannerlord.Harmony module
+      * Mount & Blade II Bannerlord (v1.5.x)
 
 .PARAMETER BannerlordDir
     Game folder, e.g. "D:\Steam\steamapps\common\Mount & Blade II Bannerlord".
     Defaults to $env:BANNERLORD_DIR, then to well known Steam locations.
-
-.PARAMETER HarmonyDll
-    Path to 0Harmony.dll. Defaults to the Bannerlord.Harmony module, then to .tools\harmony.
 
 .PARAMETER RefsDir
     Path to the .NET Framework 4.7.2 reference assemblies (the folder that contains mscorlib.dll).
@@ -30,7 +30,6 @@
 [CmdletBinding()]
 param(
     [string]$BannerlordDir = $env:BANNERLORD_DIR,
-    [string]$HarmonyDll,
     [string]$RefsDir,
     [string]$Dotnet,
     [string]$OutputDir
@@ -106,25 +105,6 @@ or restore the NuGet package microsoft.netframework.referenceassemblies.net472 a
 $RefsDir = (Resolve-Path -LiteralPath $RefsDir).Path
 Write-Host "References  : $RefsDir"
 
-# ------------------------------------------------------------------ Harmony
-if (-not $HarmonyDll) {
-    $HarmonyDll = Find-FirstExisting @(
-        (Join-Path $BannerlordDir 'Modules\Bannerlord.Harmony\bin\Win64_Shipping_Client\0Harmony.dll'),
-        (Join-Path $root '.tools\harmony\lib\net472\0Harmony.dll')
-    )
-    if (-not $HarmonyDll) {
-        $HarmonyDll = Get-ChildItem -LiteralPath (Join-Path $BannerlordDir '..\..\workshop\content\261550') -Directory -ErrorAction SilentlyContinue |
-            ForEach-Object { Join-Path $_.FullName 'bin\Win64_Shipping_Client\0Harmony.dll' } |
-            Where-Object { Test-Path -LiteralPath $_ } |
-            Select-Object -First 1
-    }
-}
-if (-not $HarmonyDll -or -not (Test-Path -LiteralPath $HarmonyDll)) {
-    throw '0Harmony.dll was not found. Install the Bannerlord.Harmony module or pass -HarmonyDll "<path>".'
-}
-$HarmonyDll = (Resolve-Path -LiteralPath $HarmonyDll).Path
-Write-Host "Harmony     : $HarmonyDll"
-
 # ------------------------------------------------------------ reference list
 $binDir = Join-Path $BannerlordDir 'bin\Win64_Shipping_Client'
 $references = @()
@@ -136,7 +116,6 @@ $references += Get-ChildItem -LiteralPath $binDir -Filter 'TaleWorlds.*.dll' |
     Where-Object { $_.Name -ne 'TaleWorlds.Native.dll' } |
     ForEach-Object { $_.FullName }
 $references += Join-Path $BannerlordDir 'Modules\SandBox\bin\Win64_Shipping_Client\SandBox.GauntletUI.dll'
-$references += $HarmonyDll
 
 $missing = $references | Where-Object { -not (Test-Path -LiteralPath $_) }
 if ($missing) { throw "Missing reference assemblies: $($missing -join ', ')" }
@@ -165,16 +144,11 @@ foreach ($reference in $references) { $arguments += "-r:$reference" }
 foreach ($source in $sources) { $arguments += $source }
 
 Write-Host "Compiling $($sources.Count) source file(s)..."
-Write-Host ("  dotnet : " + $Dotnet)
-Write-Host ("  csc    : " + $csc)
-Write-Host ("  out    : " + $outPath)
 & $Dotnet @arguments
 if ($LASTEXITCODE -ne 0) { throw "Compilation failed (csc exit code $LASTEXITCODE)." }
 
 # ---------------------------------------------------------------- assemble
 Copy-Item -Path (Join-Path $moduleSource '*') -Destination $OutputDir -Recurse -Force
-# Harmony is shipped inside the module so players do not need Bannerlord.Harmony.
-Copy-Item -LiteralPath $HarmonyDll -Destination (Join-Path $targetDir '0Harmony.dll') -Force
 Write-Host ''
 Write-Host "Module assembled: $OutputDir"
 Get-ChildItem -LiteralPath $OutputDir -Recurse -File | ForEach-Object {
