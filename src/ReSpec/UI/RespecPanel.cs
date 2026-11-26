@@ -114,11 +114,12 @@ namespace ReSpec
 
                 var attributePoints = CountRefundableAttributePoints(hero);
                 var focusPoints = CountRefundableFocusPoints(hero);
-                var perks = CountSelectedPerks(hero);
+                var reselectablePerks = CountReselectablePerks(hero);
+                var selectedPerks = CountSelectedPerks(hero);
 
-                if (attributePoints == 0 && focusPoints == 0 && perks == 0)
+                if (attributePoints == 0 && focusPoints == 0 && reselectablePerks == 0)
                 {
-                    Message(Localization.NoPoints);
+                    Message(selectedPerks > 0 ? Localization.SkillLevelTooLow : Localization.NoPoints);
                     return;
                 }
 
@@ -141,7 +142,7 @@ namespace ReSpec
                         true, Localization.OptionAllHint));
                 }
 
-                if (perks > 0)
+                if (reselectablePerks > 0)
                 {
                     options.Add(new InquiryElement("perk_all", Localization.OptionPerkAll, default(ImageIdentifier),
                         true, Localization.OptionPerkAllHint));
@@ -223,12 +224,12 @@ namespace ReSpec
                 developerVm.ExecuteReset();
             }
 
-            var removed = RespecEngine.ResetPerks(hero);
-            Log.Info($"Perk reset applied to {hero.Name}: {removed} perks cleared.");
+            var result = RespecEngine.ResetPerks(hero);
+            Log.Info($"Perk reset applied to {hero.Name}: {result.Cleared} cleared, {result.Kept} kept (skill too low).");
 
             Refresh(screen, hero);
 
-            Message(string.Format(Localization.PerksDone, removed));
+            Message(string.Format(Localization.PerksDone, result.Cleared, result.Kept));
         }
 
         /// <summary>
@@ -309,6 +310,24 @@ namespace ReSpec
             foreach (var perk in PerkObject.All)
             {
                 if (hero.GetPerkValue(perk))
+                {
+                    total++;
+                }
+            }
+
+            return total;
+        }
+
+        /// <summary>
+        /// Perks that would still be selectable after clearing (skill level meets the
+        /// requirement). Only those may be cleared, otherwise they would be lost for good.
+        /// </summary>
+        private static int CountReselectablePerks(Hero hero)
+        {
+            var total = 0;
+            foreach (var perk in PerkObject.All)
+            {
+                if (hero.GetPerkValue(perk) && perk.RequiredSkillValue <= hero.GetSkillValue(perk.Skill))
                 {
                     total++;
                 }

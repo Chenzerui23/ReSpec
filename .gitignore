@@ -22,3 +22,6 @@ desktop.ini
 /tools/DecompilerApp/
 /tools/dl.js
 
+
+# third-party mod downloads (not part of ReSpec)
+/rts/
