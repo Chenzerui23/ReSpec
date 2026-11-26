@@ -1,11 +1,11 @@
 <Prefab>
   <Window>
-    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="212" SuggestedHeight="64"
-            HorizontalAlignment="Right" VerticalAlignment="Bottom" MarginRight="36" MarginBottom="14"
-            Sprite="BlankWhiteSquare_9" Color="#B3000000" DoNotAcceptEvents="true">
+    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="200" SuggestedHeight="56"
+            HorizontalAlignment="Right" VerticalAlignment="Top" MarginRight="40" MarginTop="20"
+            Sprite="BlankWhiteSquare_9" Color="#A6000000" DoNotAcceptEvents="true">
       <Children>
         <ButtonWidget Id="ReSpecOpenButton" DoNotPassEventsToChildren="true" UpdateChildrenStates="true"
-                      WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="196" SuggestedHeight="48"
+                      WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="184" SuggestedHeight="42"
                       HorizontalAlignment="Center" VerticalAlignment="Center"
                       Brush="Popup.Done.Button.NineGrid" Command.Click="ExecuteOpenRespec">
           <Children>

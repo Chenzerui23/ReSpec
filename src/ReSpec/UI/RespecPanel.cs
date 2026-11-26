@@ -109,8 +109,9 @@ namespace ReSpec
 
                 var attributePoints = CountRefundableAttributePoints(hero);
                 var focusPoints = CountRefundableFocusPoints(hero);
+                var trainableSkills = CountTrainableSkills(hero);
 
-                if (attributePoints == 0 && focusPoints == 0)
+                if (attributePoints == 0 && focusPoints == 0 && trainableSkills == 0)
                 {
                     Message(Localization.NoPoints);
                     return;
@@ -133,6 +134,12 @@ namespace ReSpec
                 {
                     options.Add(new InquiryElement("all", Localization.OptionAll, default(ImageIdentifier),
                         true, Localization.OptionAllHint));
+                }
+
+                if (trainableSkills > 0)
+                {
+                    options.Add(new InquiryElement("skills", Localization.OptionSkills, default(ImageIdentifier),
+                        true, Localization.OptionSkillsHint));
                 }
 
                 var data = new MultiSelectionInquiryData(
@@ -166,6 +173,12 @@ namespace ReSpec
                     return;
                 }
 
+                if (choice == "skills")
+                {
+                    ApplySkillsReset(screen, hero);
+                    return;
+                }
+
                 var refundAttributes = choice == "attributes" || choice == "all";
                 var refundFocus = choice == "focus" || choice == "all";
 
@@ -195,6 +208,22 @@ namespace ReSpec
             Refresh(screen, hero);
 
             Message(string.Format(Localization.Done, result.RefundedAttributePoints, result.RefundedFocusPoints));
+        }
+
+        private static void ApplySkillsReset(ScreenBase screen, Hero hero)
+        {
+            var developerVm = GetDeveloperVm(screen);
+            if (developerVm != null && developerVm.IsThereAnyChanges())
+            {
+                developerVm.ExecuteReset();
+            }
+
+            var count = RespecEngine.ResetSkills(hero, resetLevel: true);
+            Log.Info($"Skill reset applied to {hero.Name}: {count} skills zeroed, level set to 1.");
+
+            Refresh(screen, hero);
+
+            Message(string.Format(Localization.SkillsDone, count));
         }
 
         /// <summary>
@@ -247,6 +276,20 @@ namespace ReSpec
                 if (value > 1)
                 {
                     total += value - 1;
+                }
+            }
+
+            return total;
+        }
+
+        private static int CountTrainableSkills(Hero hero)
+        {
+            var total = 0;
+            foreach (var skill in Skills.All)
+            {
+                if (hero.GetSkillValue(skill) > 0)
+                {
+                    total++;
                 }
             }
 
