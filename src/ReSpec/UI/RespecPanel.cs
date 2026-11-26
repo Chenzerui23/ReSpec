@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using SandBox.GauntletUI;
 using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.CampaignSystem.Extensions;
 using TaleWorlds.CampaignSystem.ViewModelCollection.CharacterDeveloper;
 using TaleWorlds.Core;
@@ -116,8 +117,11 @@ namespace ReSpec
                 var attributePoints = CountRefundableAttributePoints(hero);
                 var focusPoints = CountRefundableFocusPoints(hero);
                 var trainableSkills = CountTrainableSkills(hero);
+                var currentSkill = developerVm?.CurrentCharacter?.CurrentSkill?.Skill;
+                var currentPerks = CountSelectedPerks(hero, currentSkill);
+                var allPerks = CountSelectedPerks(hero, null);
 
-                if (attributePoints == 0 && focusPoints == 0 && trainableSkills == 0)
+                if (attributePoints == 0 && focusPoints == 0 && trainableSkills == 0 && currentPerks == 0 && allPerks == 0)
                 {
                     Message(Localization.NoPoints);
                     return;
@@ -146,6 +150,19 @@ namespace ReSpec
                 {
                     options.Add(new InquiryElement("skills", Localization.OptionSkills, default(ImageIdentifier),
                         true, Localization.OptionSkillsHint));
+                }
+
+
+                if (currentPerks > 0)
+                {
+                    options.Add(new InquiryElement("perk_current", Localization.OptionPerkCurrent, default(ImageIdentifier),
+                        true, Localization.OptionPerkCurrentHint));
+                }
+
+                if (allPerks > 0)
+                {
+                    options.Add(new InquiryElement("perk_all", Localization.OptionPerkAll, default(ImageIdentifier),
+                        true, Localization.OptionPerkAllHint));
                 }
 
                 var data = new MultiSelectionInquiryData(
@@ -185,6 +202,12 @@ namespace ReSpec
                     return;
                 }
 
+                if (choice == "perk_current" || choice == "perk_all")
+                {
+                    ApplyPerkReset(screen, hero, choice == "perk_all");
+                    return;
+                }
+
                 var refundAttributes = choice == "attributes" || choice == "all";
                 var refundFocus = choice == "focus" || choice == "all";
 
@@ -214,6 +237,23 @@ namespace ReSpec
             Refresh(screen, hero);
 
             Message(string.Format(Localization.Done, result.RefundedAttributePoints, result.RefundedFocusPoints));
+        }
+
+        private static void ApplyPerkReset(ScreenBase screen, Hero hero, bool allSkills)
+        {
+            var developerVm = GetDeveloperVm(screen);
+            if (developerVm != null && developerVm.IsThereAnyChanges())
+            {
+                developerVm.ExecuteReset();
+            }
+
+            var skill = allSkills ? null : developerVm?.CurrentCharacter?.CurrentSkill?.Skill;
+            var removed = RespecEngine.ResetPerks(hero, skill);
+            Log.Info($"Perk reset applied to {hero.Name}: {removed} perks cleared (scope: {(allSkills ? "all" : skill?.StringId ?? "none")}).");
+
+            Refresh(screen, hero);
+
+            Message(string.Format(Localization.PerksDone, removed));
         }
 
         private static void ApplySkillsReset(ScreenBase screen, Hero hero)
@@ -282,6 +322,20 @@ namespace ReSpec
                 if (value > 1)
                 {
                     total += value - 1;
+                }
+            }
+
+            return total;
+        }
+
+        private static int CountSelectedPerks(Hero hero, SkillObject onlySkill)
+        {
+            var total = 0;
+            foreach (var perk in PerkObject.All)
+            {
+                if (hero.GetPerkValue(perk) && (onlySkill == null || perk.Skill == onlySkill))
+                {
+                    total++;
                 }
             }
 
@@ -366,4 +420,5 @@ namespace ReSpec
         }
     }
 }
+
 

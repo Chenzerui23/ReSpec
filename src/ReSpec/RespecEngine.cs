@@ -1,6 +1,9 @@
 using System;
+using System.Collections.Generic;
 using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.CampaignSystem.Extensions;
+using TaleWorlds.Core;
 
 namespace ReSpec
 {
@@ -87,6 +90,58 @@ namespace ReSpec
         }
 
         /// <summary>
+        /// Clears chosen perks so the player can pick them again. When <paramref name="onlySkill"/>
+        /// is given only that skill's perks are cleared, otherwise every perk is reset.
+        /// </summary>
+        internal static int ResetPerks(Hero hero, SkillObject onlySkill)
+        {
+            if (hero == null)
+            {
+                throw new ArgumentNullException(nameof(hero));
+            }
+
+            var developer = hero.HeroDeveloper;
+            if (developer == null)
+            {
+                throw new InvalidOperationException("Hero '" + hero.Name + "' has no HeroDeveloper.");
+            }
+
+            var keep = new List<PerkObject>();
+            var removed = 0;
+            foreach (var perk in PerkObject.All)
+            {
+                if (!hero.GetPerkValue(perk))
+                {
+                    continue;
+                }
+
+                if (onlySkill == null || perk.Skill == onlySkill)
+                {
+                    removed++;
+                }
+                else
+                {
+                    keep.Add(perk);
+                }
+            }
+
+            if (removed == 0)
+            {
+                return 0;
+            }
+
+            // There is no public "unlearn one perk" API: clear everything, then put back the
+            // perks that were not targeted.
+            hero.ClearPerks();
+            foreach (var perk in keep)
+            {
+                developer.AddPerk(perk);
+            }
+
+            return removed;
+        }
+
+        /// <summary>
         /// Skill levels are earned from XP, not bought with points, so "resetting skills" means
         /// setting every skill back to 0 and clearing the perks that were unlocked by them.
         /// </summary>
@@ -134,3 +189,4 @@ namespace ReSpec
         }
     }
 }
+
