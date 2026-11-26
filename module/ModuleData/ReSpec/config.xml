@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ReSpec 设置（可选）。删掉本文件即恢复默认值。
+  ReSpec settings (optional). Delete this file to restore the defaults.
+-->
+<ReSpecConfig>
+  <!-- 是否允许给同伴洗点。false = 只允许主角。 / Allow re-spec for companions. -->
+  <AllowCompanions>true</AllowCompanions>
+
+  <!--
+    重置技能等级时，是否同时清空“未分配属性点/专精点”。
+    true  = 完整回到 1 级状态，重新练级不会重复拿升级奖励（更公平）；
+    false = 保留当前未分配点数（默认，方便测试）。
+  -->
+  <SkillResetClearsUnspentPoints>false</SkillResetClearsUnspentPoints>
+</ReSpecConfig>

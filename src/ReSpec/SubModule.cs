@@ -8,6 +8,7 @@ namespace ReSpec
         {
             base.OnSubModuleLoad();
             Log.Info("ReSpec loaded (no Harmony dependency).");
+            ReSpecConfig.Load();
         }
 
         protected override void OnApplicationTick(float dt)

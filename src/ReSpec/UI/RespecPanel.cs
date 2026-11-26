@@ -107,6 +107,12 @@ namespace ReSpec
                     return;
                 }
 
+                if (!ReSpecConfig.AllowCompanions && hero != Hero.MainHero)
+                {
+                    Message(Localization.CompanionBlocked);
+                    return;
+                }
+
                 var attributePoints = CountRefundableAttributePoints(hero);
                 var focusPoints = CountRefundableFocusPoints(hero);
                 var trainableSkills = CountTrainableSkills(hero);
@@ -218,7 +224,7 @@ namespace ReSpec
                 developerVm.ExecuteReset();
             }
 
-            var count = RespecEngine.ResetSkills(hero, resetLevel: true);
+            var count = RespecEngine.ResetSkills(hero, resetLevel: true, clearUnspentPoints: ReSpecConfig.SkillResetClearsUnspentPoints);
             Log.Info($"Skill reset applied to {hero.Name}: {count} skills zeroed, level set to 1.");
 
             Refresh(screen, hero);

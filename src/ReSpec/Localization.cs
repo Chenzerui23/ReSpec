@@ -32,6 +32,7 @@ namespace ReSpec
 
         internal const string NoPoints = "当前角色没有可返还的点数。 (No points to refund.)";
         internal const string ReadyHint = "ReSpec 已就绪：点右下角「洗点」或按 F8。(ReSpec ready: button at bottom-right or press F8.)";        internal const string NoHero = "没有找到当前查看的角色。 (No character selected.)";
+        internal const string CompanionBlocked = "配置里关闭了同伴洗点，请切换到主角。(Companions are disabled in config.xml.)";
         internal const string Done = "洗点完成：返还 {0} 属性点、{1} 专精点。 (Refunded {0} attribute / {1} focus points.)";
         internal const string SkillsDone = "技能已重置：{0} 项技能归零、专精清除、等级回到 1。(Skills reset: {0} skills zeroed, perks cleared, back to level 1.)";
         internal const string Failed = "洗点失败，详情见 Logs\\ReSpec.log。 (ReSpec failed, see Logs\\ReSpec.log.)";

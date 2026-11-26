@@ -1,4 +1,4 @@
-# ReSpec · 骑马与砍杀2 洗点 MOD
+﻿# ReSpec · 骑马与砍杀2 洗点 MOD
 
 > 在**角色加点界面**里把已经加出去的**属性点**和**专精点**全部退回来，重新分配。
 > 技能等级、专精效果（Perk）和特质**不受影响**。
@@ -58,7 +58,23 @@ ReSpec/
 
 如果当前角色没有可退的点数，会提示「当前角色没有可返还的点数」。
 
-## 4. 实现原理（给后续维护用）
+## 4. 配置（可选）
+
+`Modules\ReSpec\ModuleData\ReSpec\config.xml`，删掉即恢复默认：
+
+```xml
+<ReSpecConfig>
+  <AllowCompanions>true</AllowCompanions>
+  <SkillResetClearsUnspentPoints>false</SkillResetClearsUnspentPoints>
+</ReSpecConfig>
+```
+
+| 选项 | 默认 | 说明 |
+| --- | --- | --- |
+| `AllowCompanions` | `true` | `false` 时只允许给主角洗点 |
+| `SkillResetClearsUnspentPoints` | `false` | 重置技能等级时是否连「未分配属性点/专精点」一起清零。设 `true` 就是完整回到 1 级状态，重新练级不会重复拿升级奖励 |
+
+## 5. 实现原理（给后续维护用）
 
 v1.5.7 的角色界面是 `SandBox.GauntletUI.GauntletCharacterDeveloperScreen`（装了 War Sails 时实际是它的子类
 `NavalDLC.GauntletUI.CharacterDeveloper.GauntletNavalCharacterDeveloperScreen`，共用同一个 prefab），
@@ -84,7 +100,7 @@ v1.5.7 的角色界面是 `SandBox.GauntletUI.GauntletCharacterDeveloperScreen`�
 所有步骤都包在 try/catch 里，失败只写日志（`文档\Mount and Blade II Bannerlord\Logs\ReSpec.log`），
 不会把异常抛回游戏。
 
-## 5. 构建
+## 6. 构建
 
 ### 方式 A：一键脚本（推荐，不需要 NuGet）
 
@@ -105,7 +121,7 @@ $env:BANNERLORD_DIR = "D:\Steam\steamapps\common\Mount & Blade II Bannerlord"
 dotnet build .\src\ReSpec\ReSpec.csproj -c Release
 ```
 
-## 6. 兼容性与已知限制
+## 7. 兼容性与已知限制
 
 - 只针对 **v1.5.7** 验证/编译。1.5.x 其它小版本大概率可用，但 `InitializeCharacter` /
   `OrgUnspent*` 这类反射目标改名时会退化为“提示重新打开界面”。
@@ -113,7 +129,7 @@ dotnet build .\src\ReSpec\ReSpec.csproj -c Release
 - 洗点目前免费且无冷却；多人游戏未支持（`ModuleCategory=Singleplayer`）。
 - 按钮不显示时用 `F8`，功能等价。
 
-## 7. 发布到 Steam 创意工坊
+## 8. 发布到 Steam 创意工坊
 
 1. 确认游戏目录下有 `bin\Win64_Shipping_Client\TaleWorlds.MountAndBlade.SteamWorkshop.exe`。
 2. 把 `dist\ReSpec` 复制到 `...\Mount & Blade II Bannerlord\Modules\ReSpec`
@@ -131,7 +147,7 @@ dotnet build .\src\ReSpec\ReSpec.csproj -c Release
 
 标签建议：`Utility`、`Singleplayer`、`v1.5.7`。
 
-## 8. 目录结构
+## 9. 目录结构
 
 ```
 .
@@ -139,6 +155,7 @@ dotnet build .\src\ReSpec\ReSpec.csproj -c Release
 ├─ module/                   # 模块骨架（SubModule.xml、prefab、封面图）
 │  ├─ SubModule.xml
 │  ├─ preview.png
+│  └─ ModuleData/ReSpec/config.xml
 │  └─ GUI/Prefabs/ReSpecPanel.xml
 ├─ src/ReSpec/               # C# 源码
 │  ├─ SubModule.cs           # 入口：OnSubModuleLoad / OnApplicationTick
@@ -154,7 +171,7 @@ dotnet build .\src\ReSpec\ReSpec.csproj -c Release
 └─ docs/                     # 说明图与日志留档
 ```
 
-## 9. English
+## 10. English
 
 **ReSpec** adds a *ReSpec* button to the bottom-right corner of the Bannerlord character
 development screen (press **F8** if the button is not visible). It refunds every spent attribute
@@ -165,6 +182,7 @@ companions (pick one in the character dropdown first).
 Requires Mount & Blade II: Bannerlord **v1.5.7**. No Harmony, no other dependency.
 Build with `.\build.ps1` or `dotnet build src\ReSpec\ReSpec.csproj`.
 
-## 10. 许可
+## 11. 许可
 
 MIT，见 [LICENSE](LICENSE)。
+
