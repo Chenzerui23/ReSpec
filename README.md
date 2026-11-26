@@ -1,7 +1,6 @@
 # ReSpec · 骑马与砍杀2 洗点 MOD
 
-> 在**角色加点界面**里把已经加出去的**属性点**和**专精点**全部退回来，重新分配。
-> 技能等级、专精效果（Perk）和特质**不受影响**。
+> 在**角色加点界面**里把加错的**属性点**、**专精点**退回来重加，或者把选错的**技能专长（Perk）**清掉重选。
 
 - 游戏版本：Mount & Blade II: Bannerlord **v1.5.7**（客户端 .NET 6 运行时）
 - 依赖：**无**。不使用 Harmony，不需要任何前置模块
@@ -16,17 +15,12 @@
 
 | 功能 | 说明 |
 | --- | --- |
-| 洗属性点 | 六项属性全部回到 **1**，把多出来的点数退回到「未分配属性点」 |
-| 洗专精点 | 所有技能的专精清零，点数退回到「未分配专精点」 |
-| 全部洗点 | 上面两项一起做 |
-| 重置技能等级 | 所有技能归零、已选专精清除，**等级与经验保留**（可配置为回到 1 级）。技能是练出来的，没有点数可退 |
-| 同伴洗点 | 角色界面左上角下拉切换同伴后，同样可以洗点 |
-| 免费 | 不花钱、不消耗物品 |
+| 只洗属性点 | 六项属性全部回到 **1**，多出来的点数退回「未分配属性点」 |
+| 只洗专精点 | 所有技能的专精清零，点数退回「未分配专精点」 |
+| 属性点 + 专精点 | 上面两项一起做 |
+| 重选全部技能专长 | 清掉所有已选专长（Perk），档位重新变成可选，回界面重新挑 |
 
-**不会改变**：技能等级、技能经验、已选专精、特质、等级、装备。
-**会改变**：属性值（回到 1）、技能专精（回到 0）、未分配点数。
-
-> 因为属性会被压回 1，依赖属性的部分数值（例如技能学习上限）会随之下降；这是“洗点”的预期结果。
+**不会改变**：技能等级、技能经验、特质、装备、角色等级。
 
 ## 2. 安装
 
@@ -41,6 +35,7 @@
 ReSpec/
 ├─ SubModule.xml
 ├─ preview.png
+├─ ModuleData/ReSpec/config.xml
 ├─ GUI/Prefabs/ReSpecPanel.xml
 └─ bin/Win64_Shipping_Client/ReSpec.dll
 ```
@@ -48,15 +43,17 @@ ReSpec/
 ## 3. 使用
 
 1. 在战役地图上按 `C`（或点角色按钮）打开**角色加点界面**。
-2. 右下角会出现一个按钮：**洗点 ReSpec**（如果没看到，直接按 `F8`）。
+2. **右上角**会出现按钮：**洗点 ReSpec**（看不到就按 `F8`）。
 3. 弹出选择框，选一项：
    - `只洗属性点 Attributes only`
    - `只洗专精点 Focus only`
-   - `属性点 + 专精点 Everything`
-   - `重置技能等级 Skill levels reset`（技能归零、专精清除，等级保留，**不可撤销**）
-4. 点 **确认 Confirm**，属性/专精立刻重置，退回的点数显示在「未分配」里。
+   - `属性点 + 专精点 Attributes + focus`
+   - `重选全部技能专长 Re-pick all perks`
+4. 点 **确认 Confirm**：
+   - 洗点类：属性/专精立刻重置，退回的点数在「未分配」里；
+   - 专长类：专长清空，对应档位重新可选，挑完点「完成」生效。
 
-如果当前角色没有可退的点数，会提示「当前角色没有可返还的点数」。
+> 只显示当前有内容可洗的选项：没加过属性点就不会出现「只洗属性点」。
 
 ## 4. 配置（可选）
 
@@ -65,15 +62,12 @@ ReSpec/
 ```xml
 <ReSpecConfig>
   <AllowCompanions>true</AllowCompanions>
-  <SkillResetClearsUnspentPoints>false</SkillResetClearsUnspentPoints>
 </ReSpecConfig>
 ```
 
 | 选项 | 默认 | 说明 |
 | --- | --- | --- |
-| `AllowCompanions` | `true` | `false` 时只允许给主角洗点 |
-| `SkillResetKeepsLevel` | `true` | 重置技能后保留原等级/经验（掉级很亏）；设 `false` 则连等级一起回到 1 级 |
-| `SkillResetClearsUnspentPoints` | `false` | 重置技能等级时是否连「未分配属性点/专精点」一起清零。配合 `SkillResetKeepsLevel=false` 可避免重复领取升级奖励 |
+| `AllowCompanions` | `true` | `false` 时只允许给主角洗点，切到同伴会提示 |
 
 ## 5. 实现原理（给后续维护用）
 
@@ -92,11 +86,12 @@ v1.5.7 的角色界面是 `SandBox.GauntletUI.GauntletCharacterDeveloperScreen`�
 3. **退点**：`RespecEngine` 直接操作 `Hero`——
    属性：`HeroDeveloper.RemoveAttribute(attr, value - 1)`，再 `UnspentAttributePoints += 退掉的点数`；
    专精：`HeroDeveloper.RemoveFocus(skill, focus)`，再 `UnspentFocusPoints += 退掉的点数`。
-4. **刷新界面**：`CharacterDeveloperHeroItemVM` 构造时缓存了属性值和“原始未分配点数”，
+4. **重选专长**：`Hero.ClearPerks()` 清空，档位由「技能等级 ≥ 专长需求等级」判定，所以立刻可选。
+5. **刷新界面**：`CharacterDeveloperHeroItemVM` 构造时缓存了属性值和“原始未分配点数”，
    所以洗点后要同步 `<OrgUnspentAttributePoints>k__BackingField` / `<OrgUnspentFocusPoints>k__BackingField`，
    再调用私有的 `InitializeCharacter()` 重建属性/技能子 ViewModel，最后 `RefreshCharacterValues()`。
    反射目标改名时会记日志并提示“重新打开角色界面”，不会崩游戏。
-5. **确认框**：用官方的 `MBInformationManager.ShowMultiSelectionInquiry`，不自己写弹窗。
+6. **确认框**：用官方的 `MBInformationManager.ShowMultiSelectionInquiry`，不自己写弹窗。
 
 所有步骤都包在 try/catch 里，失败只写日志（`文档\Mount and Blade II Bannerlord\Logs\ReSpec.log`），
 不会把异常抛回游戏。
@@ -126,8 +121,8 @@ dotnet build .\src\ReSpec\ReSpec.csproj -c Release
 
 - 只针对 **v1.5.7** 验证/编译。1.5.x 其它小版本大概率可用，但 `InitializeCharacter` /
   `OrgUnspent*` 这类反射目标改名时会退化为“提示重新打开界面”。
-- 洗点后**不会**撤销已经点出的专精（Perk）。
-- 洗点目前免费且无冷却；多人游戏未支持（`ModuleCategory=Singleplayer`）。
+- 重选专长是**全部清空再挑**：清掉后每个档位都要重新选一遍，原来选对的也会被清掉。
+- 洗点免费且无冷却；多人游戏未支持（`ModuleCategory=Singleplayer`）。
 - 按钮不显示时用 `F8`，功能等价。
 
 ## 8. 发布到 Steam 创意工坊
@@ -153,15 +148,16 @@ dotnet build .\src\ReSpec\ReSpec.csproj -c Release
 ```
 .
 ├─ build.ps1                 # 一键编译 + 组装 dist\ReSpec
-├─ module/                   # 模块骨架（SubModule.xml、prefab、封面图）
+├─ module/                   # 模块骨架（SubModule.xml、prefab、封面图、配置）
 │  ├─ SubModule.xml
 │  ├─ preview.png
-│  └─ ModuleData/ReSpec/config.xml
+│  ├─ ModuleData/ReSpec/config.xml
 │  └─ GUI/Prefabs/ReSpecPanel.xml
 ├─ src/ReSpec/               # C# 源码
 │  ├─ SubModule.cs           # 入口：OnSubModuleLoad / OnApplicationTick
 │  ├─ ReSpecDriver.cs        # 每帧判断角色界面是否打开、处理 F8
-│  ├─ RespecEngine.cs        # 纯逻辑：退属性点、退专精点
+│  ├─ RespecEngine.cs        # 纯逻辑：退属性点、退专精点、清专长
+│  ├─ ReSpecConfig.cs        # 读取 config.xml
 │  ├─ Localization.cs        # 中英双语文案
 │  ├─ Log.cs                 # 文件日志
 │  ├─ ReSpec.csproj
@@ -174,11 +170,11 @@ dotnet build .\src\ReSpec\ReSpec.csproj -c Release
 
 ## 10. English
 
-**ReSpec** adds a *ReSpec* button to the bottom-right corner of the Bannerlord character
-development screen (press **F8** if the button is not visible). It refunds every spent attribute
-point (attributes go back to 1) and/or every spent focus point (focus goes back to 0) into the
-unspent pools. Skill levels, perks and traits are left untouched. Works for the main hero and for
-companions (pick one in the character dropdown first).
+**ReSpec** adds a *ReSpec* button to the top-right corner of the Bannerlord character development
+screen (press **F8** if the button is not visible). It can refund every spent attribute point
+(attributes go back to 1), every spent focus point (focus goes back to 0), or clear all chosen
+perks so you can pick them again. Skill levels, skill XP, traits and character level are left
+untouched.
 
 Requires Mount & Blade II: Bannerlord **v1.5.7**. No Harmony, no other dependency.
 Build with `.\build.ps1` or `dotnet build src\ReSpec\ReSpec.csproj`.
@@ -186,5 +182,3 @@ Build with `.\build.ps1` or `dotnet build src\ReSpec\ReSpec.csproj`.
 ## 11. 许可
 
 MIT，见 [LICENSE](LICENSE)。
-
-

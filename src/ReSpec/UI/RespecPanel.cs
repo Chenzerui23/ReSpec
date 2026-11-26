@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -37,7 +37,7 @@ namespace ReSpec
         private static FieldInfo _dataSourceField;
         private static bool _dataSourceFieldResolved;
 
-        /// <summary>True while the character screen is on top; used to skip work elsewhere.</summary>
+        /// <summary>True while the character screen is on top.</summary>
         internal static bool IsCharacterScreenOpen => ScreenManager.TopScreen is GauntletCharacterDeveloperScreen;
 
         /// <summary>Adds the button layer to the character screen. Safe to call repeatedly.</summary>
@@ -85,8 +85,6 @@ namespace ReSpec
                     " layerActive=" + gauntletLayer.IsActive +
                     " root=" + (root == null ? "null" : root.GetType().Name) +
                     " children=" + (root?.Children == null ? -1 : root.Children.Count));
-
-                Message(Localization.ReadyHint);
             }
             catch (Exception exception)
             {
@@ -116,12 +114,9 @@ namespace ReSpec
 
                 var attributePoints = CountRefundableAttributePoints(hero);
                 var focusPoints = CountRefundableFocusPoints(hero);
-                var trainableSkills = CountTrainableSkills(hero);
-                var currentSkill = developerVm?.CurrentCharacter?.CurrentSkill?.Skill;
-                var currentPerks = CountSelectedPerks(hero, currentSkill);
-                var allPerks = CountSelectedPerks(hero, null);
+                var perks = CountSelectedPerks(hero);
 
-                if (attributePoints == 0 && focusPoints == 0 && trainableSkills == 0 && currentPerks == 0 && allPerks == 0)
+                if (attributePoints == 0 && focusPoints == 0 && perks == 0)
                 {
                     Message(Localization.NoPoints);
                     return;
@@ -146,20 +141,7 @@ namespace ReSpec
                         true, Localization.OptionAllHint));
                 }
 
-                if (trainableSkills > 0)
-                {
-                    options.Add(new InquiryElement("skills", Localization.OptionSkills, default(ImageIdentifier),
-                        true, Localization.OptionSkillsHint));
-                }
-
-
-                if (currentPerks > 0)
-                {
-                    options.Add(new InquiryElement("perk_current", Localization.OptionPerkCurrent, default(ImageIdentifier),
-                        true, Localization.OptionPerkCurrentHint));
-                }
-
-                if (allPerks > 0)
+                if (perks > 0)
                 {
                     options.Add(new InquiryElement("perk_all", Localization.OptionPerkAll, default(ImageIdentifier),
                         true, Localization.OptionPerkAllHint));
@@ -196,15 +178,9 @@ namespace ReSpec
                     return;
                 }
 
-                if (choice == "skills")
+                if (choice == "perk_all")
                 {
-                    ApplySkillsReset(screen, hero);
-                    return;
-                }
-
-                if (choice == "perk_current" || choice == "perk_all")
-                {
-                    ApplyPerkReset(screen, hero, choice == "perk_all");
+                    ApplyPerkReset(screen, hero);
                     return;
                 }
 
@@ -239,7 +215,7 @@ namespace ReSpec
             Message(string.Format(Localization.Done, result.RefundedAttributePoints, result.RefundedFocusPoints));
         }
 
-        private static void ApplyPerkReset(ScreenBase screen, Hero hero, bool allSkills)
+        private static void ApplyPerkReset(ScreenBase screen, Hero hero)
         {
             var developerVm = GetDeveloperVm(screen);
             if (developerVm != null && developerVm.IsThereAnyChanges())
@@ -247,29 +223,12 @@ namespace ReSpec
                 developerVm.ExecuteReset();
             }
 
-            var skill = allSkills ? null : developerVm?.CurrentCharacter?.CurrentSkill?.Skill;
-            var removed = RespecEngine.ResetPerks(hero, skill);
-            Log.Info($"Perk reset applied to {hero.Name}: {removed} perks cleared (scope: {(allSkills ? "all" : skill?.StringId ?? "none")}).");
+            var removed = RespecEngine.ResetPerks(hero);
+            Log.Info($"Perk reset applied to {hero.Name}: {removed} perks cleared.");
 
             Refresh(screen, hero);
 
             Message(string.Format(Localization.PerksDone, removed));
-        }
-
-        private static void ApplySkillsReset(ScreenBase screen, Hero hero)
-        {
-            var developerVm = GetDeveloperVm(screen);
-            if (developerVm != null && developerVm.IsThereAnyChanges())
-            {
-                developerVm.ExecuteReset();
-            }
-
-            var count = RespecEngine.ResetSkills(hero, keepLevel: ReSpecConfig.SkillResetKeepsLevel, clearUnspentPoints: ReSpecConfig.SkillResetClearsUnspentPoints);
-            Log.Info($"Skill reset applied to {hero.Name}: {count} skills zeroed, level {hero.Level}.");
-
-            Refresh(screen, hero);
-
-            Message(string.Format(Localization.SkillsDone, count, hero.Level));
         }
 
         /// <summary>
@@ -328,34 +287,6 @@ namespace ReSpec
             return total;
         }
 
-        private static int CountSelectedPerks(Hero hero, SkillObject onlySkill)
-        {
-            var total = 0;
-            foreach (var perk in PerkObject.All)
-            {
-                if (hero.GetPerkValue(perk) && (onlySkill == null || perk.Skill == onlySkill))
-                {
-                    total++;
-                }
-            }
-
-            return total;
-        }
-
-        private static int CountTrainableSkills(Hero hero)
-        {
-            var total = 0;
-            foreach (var skill in Skills.All)
-            {
-                if (hero.GetSkillValue(skill) > 0)
-                {
-                    total++;
-                }
-            }
-
-            return total;
-        }
-
         private static int CountRefundableFocusPoints(Hero hero)
         {
             var developer = hero.HeroDeveloper;
@@ -366,6 +297,20 @@ namespace ReSpec
                 if (value > 0)
                 {
                     total += value;
+                }
+            }
+
+            return total;
+        }
+
+        private static int CountSelectedPerks(Hero hero)
+        {
+            var total = 0;
+            foreach (var perk in PerkObject.All)
+            {
+                if (hero.GetPerkValue(perk))
+                {
+                    total++;
                 }
             }
 
@@ -420,5 +365,3 @@ namespace ReSpec
         }
     }
 }
-
-

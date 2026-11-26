@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.CampaignSystem.Extensions;
@@ -90,103 +89,33 @@ namespace ReSpec
         }
 
         /// <summary>
-        /// Clears chosen perks so the player can pick them again. When <paramref name="onlySkill"/>
-        /// is given only that skill's perks are cleared, otherwise every perk is reset.
+        /// Clears every chosen perk so the player can pick them again. Skill levels, skill XP,
+        /// attributes and focus points are not touched.
         /// </summary>
-        internal static int ResetPerks(Hero hero, SkillObject onlySkill)
+        internal static int ResetPerks(Hero hero)
         {
             if (hero == null)
             {
                 throw new ArgumentNullException(nameof(hero));
             }
 
-            var developer = hero.HeroDeveloper;
-            if (developer == null)
-            {
-                throw new InvalidOperationException("Hero '" + hero.Name + "' has no HeroDeveloper.");
-            }
-
-            var keep = new List<PerkObject>();
             var removed = 0;
             foreach (var perk in PerkObject.All)
             {
-                if (!hero.GetPerkValue(perk))
-                {
-                    continue;
-                }
-
-                if (onlySkill == null || perk.Skill == onlySkill)
+                if (hero.GetPerkValue(perk))
                 {
                     removed++;
                 }
-                else
-                {
-                    keep.Add(perk);
-                }
             }
 
-            if (removed == 0)
+            if (removed > 0)
             {
-                return 0;
-            }
-
-            // There is no public "unlearn one perk" API: clear everything, then put back the
-            // perks that were not targeted.
-            hero.ClearPerks();
-            foreach (var perk in keep)
-            {
-                developer.AddPerk(perk);
+                // There is no public "unlearn one perk" API; clearing all of them is exactly
+                // what "pick them again" needs.
+                hero.ClearPerks();
             }
 
             return removed;
         }
-
-        /// <summary>
-        /// Skill levels are earned from XP, not bought with points, so "resetting skills" means
-        /// setting every skill back to 0 and clearing the perks that were unlocked by them.
-        /// </summary>
-        internal static int ResetSkills(Hero hero, bool keepLevel, bool clearUnspentPoints)
-        {
-            if (hero == null)
-            {
-                throw new ArgumentNullException(nameof(hero));
-            }
-
-            var developer = hero.HeroDeveloper;
-            if (developer == null)
-            {
-                throw new InvalidOperationException("Hero '" + hero.Name + "' has no HeroDeveloper.");
-            }
-
-            var previousLevel = hero.Level;
-            var resetSkills = 0;
-            foreach (var skill in Skills.All)
-            {
-                if (hero.GetSkillValue(skill) > 0)
-                {
-                    resetSkills++;
-                }
-
-                developer.SetInitialSkillLevel(skill, 0);
-            }
-
-            // Perks are unlocked by skill level; keeping them after a reset would leave the
-            // character with bonuses it no longer qualifies for.
-            hero.ClearPerks();
-
-            // Level is derived from the total skill XP, so zeroing the skills also zeroes the
-            // level. Re-grant the level (and its XP) unless the caller wants a full reset.
-            var targetLevel = keepLevel ? previousLevel : 1;
-            hero.Level = targetLevel;
-            developer.SetInitialLevel(targetLevel);
-
-            if (clearUnspentPoints)
-            {
-                developer.ClearUnspentPoints();
-            }
-
-            return resetSkills;
-        }
     }
 }
-

@@ -14,18 +14,6 @@ namespace ReSpec
     {
         internal static bool AllowCompanions { get; private set; } = true;
 
-        /// <summary>
-        /// When true (default), zeroing the skills re-grants the hero's previous level and XP,
-        /// so a skill reset does not also cost the player their character level.
-        /// </summary>
-        internal static bool SkillResetKeepsLevel { get; private set; } = true;
-
-        /// <summary>
-        /// When true, "reset skill levels" also wipes the unspent attribute/focus points, so
-        /// re-levelling does not hand out a second set of level-up points. Off by default.
-        /// </summary>
-        internal static bool SkillResetClearsUnspentPoints { get; private set; }
-
         internal static string ConfigPath { get; private set; }
 
         internal static void Load()
@@ -35,7 +23,7 @@ namespace ReSpec
                 ConfigPath = FindConfigPath();
                 if (ConfigPath == null || !File.Exists(ConfigPath))
                 {
-                    Log.Info("No config.xml found, using defaults (allowCompanions=True, skillResetClearsUnspentPoints=False).");
+                    Log.Info("No config.xml found, using defaults (allowCompanions=True).");
                     return;
                 }
 
@@ -46,13 +34,7 @@ namespace ReSpec
                 }
 
                 AllowCompanions = ReadBool(root, "AllowCompanions", AllowCompanions);
-                SkillResetKeepsLevel = ReadBool(root, "SkillResetKeepsLevel", SkillResetKeepsLevel);
-                SkillResetClearsUnspentPoints = ReadBool(root, "SkillResetClearsUnspentPoints", SkillResetClearsUnspentPoints);
-
-                Log.Info("Config loaded from " + ConfigPath +
-                         ": AllowCompanions=" + AllowCompanions +
-                         ", SkillResetKeepsLevel=" + SkillResetKeepsLevel +
-                         ", SkillResetClearsUnspentPoints=" + SkillResetClearsUnspentPoints);
+                Log.Info("Config loaded from " + ConfigPath + ": AllowCompanions=" + AllowCompanions);
             }
             catch (Exception exception)
             {
@@ -92,4 +74,3 @@ namespace ReSpec
         }
     }
 }
-
