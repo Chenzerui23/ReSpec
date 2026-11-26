@@ -15,6 +15,12 @@ namespace ReSpec
         internal static bool AllowCompanions { get; private set; } = true;
 
         /// <summary>
+        /// When true (default), zeroing the skills re-grants the hero's previous level and XP,
+        /// so a skill reset does not also cost the player their character level.
+        /// </summary>
+        internal static bool SkillResetKeepsLevel { get; private set; } = true;
+
+        /// <summary>
         /// When true, "reset skill levels" also wipes the unspent attribute/focus points, so
         /// re-levelling does not hand out a second set of level-up points. Off by default.
         /// </summary>
@@ -40,10 +46,12 @@ namespace ReSpec
                 }
 
                 AllowCompanions = ReadBool(root, "AllowCompanions", AllowCompanions);
+                SkillResetKeepsLevel = ReadBool(root, "SkillResetKeepsLevel", SkillResetKeepsLevel);
                 SkillResetClearsUnspentPoints = ReadBool(root, "SkillResetClearsUnspentPoints", SkillResetClearsUnspentPoints);
 
                 Log.Info("Config loaded from " + ConfigPath +
                          ": AllowCompanions=" + AllowCompanions +
+                         ", SkillResetKeepsLevel=" + SkillResetKeepsLevel +
                          ", SkillResetClearsUnspentPoints=" + SkillResetClearsUnspentPoints);
             }
             catch (Exception exception)
@@ -84,3 +92,4 @@ namespace ReSpec
         }
     }
 }
+

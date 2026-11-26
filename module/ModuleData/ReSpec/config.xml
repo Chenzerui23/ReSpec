@@ -8,9 +8,16 @@
   <AllowCompanions>true</AllowCompanions>
 
   <!--
+    重置技能等级后是否保留原等级/经验。
+    true  = 技能清零、专精清除，但等级和经验保留（不会掉级，默认）；
+    false = 连等级一起回到 1 级，等于从 1 级重新练。
+  -->
+  <SkillResetKeepsLevel>true</SkillResetKeepsLevel>
+
+  <!--
     重置技能等级时，是否同时清空“未分配属性点/专精点”。
-    true  = 完整回到 1 级状态，重新练级不会重复拿升级奖励（更公平）；
-    false = 保留当前未分配点数（默认，方便测试）。
+    true  = 完整清空未分配点数，配合 SkillResetKeepsLevel=false 可避免重复领取升级奖励；
+    false = 保留当前未分配点数（默认）。
   -->
   <SkillResetClearsUnspentPoints>false</SkillResetClearsUnspentPoints>
 </ReSpecConfig>

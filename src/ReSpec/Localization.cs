@@ -21,7 +21,7 @@ namespace ReSpec
         internal const string OptionSkills = "重置技能等级 Skill levels reset";
 
         internal const string OptionSkillsHint =
-            "所有技能等级清零、已选专精全部清除、等级回到 1。属性点/专精点不返还，需要重新练。不可撤销！";
+            "所有技能等级清零、已选专精全部清除，等级与经验保留（可在 config.xml 改为回到 1 级）。属性点/专精点不返还，需要重新练。不可撤销！";
 
         internal const string OptionAttributesHint = "所有属性回到 1，返还全部已分配的属性点。";
         internal const string OptionFocusHint = "所有技能专精清零，返还全部已分配的专精点。";
@@ -34,7 +34,7 @@ namespace ReSpec
         internal const string ReadyHint = "ReSpec 已就绪：点右下角「洗点」或按 F8。(ReSpec ready: button at bottom-right or press F8.)";        internal const string NoHero = "没有找到当前查看的角色。 (No character selected.)";
         internal const string CompanionBlocked = "配置里关闭了同伴洗点，请切换到主角。(Companions are disabled in config.xml.)";
         internal const string Done = "洗点完成：返还 {0} 属性点、{1} 专精点。 (Refunded {0} attribute / {1} focus points.)";
-        internal const string SkillsDone = "技能已重置：{0} 项技能归零、专精清除、等级回到 1。(Skills reset: {0} skills zeroed, perks cleared, back to level 1.)";
+        internal const string SkillsDone = "技能已重置：{0} 项技能归零、专精清除，当前等级 {1}。(Skills reset: {0} skills zeroed, perks cleared, level {1}.)";
         internal const string Failed = "洗点失败，详情见 Logs\\ReSpec.log。 (ReSpec failed, see Logs\\ReSpec.log.)";
         internal const string RefreshFailed = "洗点已生效，但界面刷新失败，请重新打开角色界面。 (Applied, but the UI refresh failed - reopen the character screen.)";
     }

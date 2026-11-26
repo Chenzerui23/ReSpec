@@ -90,7 +90,7 @@ namespace ReSpec
         /// Skill levels are earned from XP, not bought with points, so "resetting skills" means
         /// setting every skill back to 0 and clearing the perks that were unlocked by them.
         /// </summary>
-        internal static int ResetSkills(Hero hero, bool resetLevel, bool clearUnspentPoints)
+        internal static int ResetSkills(Hero hero, bool keepLevel, bool clearUnspentPoints)
         {
             if (hero == null)
             {
@@ -103,6 +103,7 @@ namespace ReSpec
                 throw new InvalidOperationException("Hero '" + hero.Name + "' has no HeroDeveloper.");
             }
 
+            var previousLevel = hero.Level;
             var resetSkills = 0;
             foreach (var skill in Skills.All)
             {
@@ -118,11 +119,11 @@ namespace ReSpec
             // character with bonuses it no longer qualifies for.
             hero.ClearPerks();
 
-            if (resetLevel)
-            {
-                hero.Level = 1;
-                developer.SetInitialLevel(1);
-            }
+            // Level is derived from the total skill XP, so zeroing the skills also zeroes the
+            // level. Re-grant the level (and its XP) unless the caller wants a full reset.
+            var targetLevel = keepLevel ? previousLevel : 1;
+            hero.Level = targetLevel;
+            developer.SetInitialLevel(targetLevel);
 
             if (clearUnspentPoints)
             {

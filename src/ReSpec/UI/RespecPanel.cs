@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -224,12 +224,12 @@ namespace ReSpec
                 developerVm.ExecuteReset();
             }
 
-            var count = RespecEngine.ResetSkills(hero, resetLevel: true, clearUnspentPoints: ReSpecConfig.SkillResetClearsUnspentPoints);
-            Log.Info($"Skill reset applied to {hero.Name}: {count} skills zeroed, level set to 1.");
+            var count = RespecEngine.ResetSkills(hero, keepLevel: ReSpecConfig.SkillResetKeepsLevel, clearUnspentPoints: ReSpecConfig.SkillResetClearsUnspentPoints);
+            Log.Info($"Skill reset applied to {hero.Name}: {count} skills zeroed, level {hero.Level}.");
 
             Refresh(screen, hero);
 
-            Message(string.Format(Localization.SkillsDone, count));
+            Message(string.Format(Localization.SkillsDone, count, hero.Level));
         }
 
         /// <summary>
@@ -366,3 +366,4 @@ namespace ReSpec
         }
     }
 }
+
