@@ -28,3 +28,11 @@ desktop.ini
 
 # AutoEquip lives in its own repository
 /autoequip/
+
+# unrelated local scratch files
+/*.py
+/*_dump*.txt
+/*dump*.txt
+/out/
+/tools/gitee.js
+/tools/dl.js
