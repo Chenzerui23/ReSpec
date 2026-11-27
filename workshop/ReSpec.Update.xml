@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- 填入自己对应作品页面地址中 id= 后的数字，写下本次更新内容。 -->
+<Tasks>
+  <GetItem>
+    <ItemId Value="YOUR_WORKSHOP_ITEM_ID" />
+  </GetItem>
+  <UpdateItem>
+    <ModuleFolder Value="D:\Steam\steamapps\common\Mount & Blade II Bannerlord\Modules\ReSpec" />
+    <ChangeNotes Value="填写本次版本号和改动" />
+    <Tags>
+      <Tag Value="Utility" />
+      <Tag Value="Singleplayer" />
+      <Tag Value="v1.5.7" />
+    </Tags>
+    <Image Value="D:\Steam\steamapps\common\Mount & Blade II Bannerlord\Modules\ReSpec\preview.png" />
+  </UpdateItem>
+</Tasks>
+

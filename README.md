@@ -130,7 +130,7 @@ dotnet build .\src\ReSpec\ReSpec.csproj -c Release
 1. 确认游戏目录下有 `bin\Win64_Shipping_Client\TaleWorlds.MountAndBlade.SteamWorkshop.exe`。
 2. 把 `dist\ReSpec` 复制到 `...\Mount & Blade II Bannerlord\Modules\ReSpec`
    （**不要**同时留在创意工坊目录里，否则游戏会优先加载本地 Modules 版本）。
-3. 第一次发布：编辑 `workshop\WorkshopCreate.xml`，把 `ModuleFolder` 改成上面的绝对路径、`Image` 改成
+3. 第一次发布：编辑 `workshop\ReSpec.Create.xml`，把 `ModuleFolder` 改成上面的绝对路径、`Image` 改成
    `preview.png` 的绝对路径，然后：
 
    ```cmd
@@ -138,7 +138,7 @@ dotnet build .\src\ReSpec\ReSpec.csproj -c Release
    TaleWorlds.MountAndBlade.SteamWorkshop.exe "D:\path\to\WorkshopCreate.xml"
    ```
 
-4. 以后更新：用 `workshop\WorkshopUpdate.xml`（填 `ItemId` 和 `ChangeNotes`）重复上一步。
+4. 以后更新：用 `workshop\ReSpec.Update.xml`（填 `ItemId` 和 `ChangeNotes`）重复上一步。
 5. 上传需要 Steam 云开启；`Status: k_EItemUpdateStatusInvalid 0/0` 一般代表已经传完。
 
 标签建议：`Utility`、`Singleplayer`、`v1.5.7`。
@@ -186,3 +186,33 @@ MIT，见 [LICENSE](LICENSE)。
 ## 仓库
 
 - GitHub（主）：https://github.com/Chenzerui23/ReSpec
+
+## 12. 更新日志
+
+### v1.4.2
+- 修复：洗点后再重选专长，会把专长赠送的属性/专精点**重复扣除**（VigorousSmith、StrongSmith、EnduringSmith、WeaponMasterSmith、Durable、Steady、Strong 这批赠点专长），严重时属性会被扣到 0、专精变负数。
+- 修复：洗点误用整个角色面板的 ExecuteReset()，会撤销同一界面里**其他角色**尚未确认的加点；现在只丢弃当前角色的暂存改动。
+- 新增 	ools/ReSpecHarness 测试工程（见第 13 节）。
+
+### v1.4.1
+- 重选专长只清除「技能等级足够、能重新点回来」的专长；等级不够的保留，避免永久丢失。
+
+### v1.4.0
+- 精简为四个选项，移除「重置技能等级」，避免技能归零后专长无法重选。
+
+## 13. 测试
+
+	ools/ReSpecHarness 会加载本机 v1.5.7 的游戏程序集与正式构建的 ReSpec.dll，在内存里构造角色并跑真实代码路径：
+
+```powershell
+# 1. 构建模块
+.\build.ps1
+
+# 2. 构建测试工程（csc 直接编译，不需要 NuGet）
+#    见 tools/ReSpecHarness/README.md 里的完整命令
+
+# 3. 运行
+dotnet tools\ReSpecHarness\bin\ReSpecHarness.dll "<游戏目录>" "dist\ReSpec\bin\Win64_Shipping_Client\ReSpec.dll"
+```
+
+当前用例：退款数学、专长可重选判定、基础洗点、重复洗点幂等、**赠点专长不被二次扣除**。
