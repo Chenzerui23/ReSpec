@@ -8,7 +8,7 @@
 - 许可证：MIT
 - **Steam 创意工坊**：[ReSpec - Character Respec](https://steamcommunity.com/sharedfiles/filedetails/?id=3846812053)（订阅即安装）
 
-![界面示意](docs/screenshot.svg)
+![ReSpec 封面](module/preview.png)
 
 ---
 
@@ -73,6 +73,10 @@ ReSpec/
    - 专长类：专长清空，对应档位重新可选，挑完点「完成」生效。
 
 > 只显示当前有内容可洗的选项：没加过属性点就不会出现「只洗属性点」。
+
+![按钮位置示意](docs/screenshot.svg)
+
+> 右上角上方是「洗点 ReSpec」，下方是「改名 Rename」；按 `F8` 也能打开洗点菜单。
 
 ### 常见问题
 
