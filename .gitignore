@@ -38,3 +38,6 @@ desktop.ini
 /tools/dl.js
 
 /docs/logs/
+
+# third-party mirror repository (own repo)
+/rts-mirror/
