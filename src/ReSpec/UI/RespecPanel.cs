@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -197,16 +197,22 @@ namespace ReSpec
             }
         }
 
+        /// <summary>
+        /// Drops the unconfirmed point allocation of the hero being re-specced only.
+        /// CharacterDeveloperVM.ExecuteReset() must not be used here: it resets every character
+        /// in the panel, wiping allocations the player staged for other companions.
+        /// </summary>
+        private static void DiscardStagedChanges(ScreenBase screen, Hero hero)
+        {
+            var heroVm = GetDeveloperVm(screen)?.CurrentCharacter;
+            if (heroVm != null && heroVm.Hero == hero && heroVm.IsThereAnyChanges())
+            {
+                heroVm.ResetChanges(true);
+            }
+        }
         private static void Apply(ScreenBase screen, Hero hero, bool refundAttributes, bool refundFocus)
         {
-            var developerVm = GetDeveloperVm(screen);
-
-            // Drop any point allocation the player staged but did not confirm, otherwise the
-            // staged values would be applied on top of the re-spec when the screen is closed.
-            if (developerVm != null && developerVm.IsThereAnyChanges())
-            {
-                developerVm.ExecuteReset();
-            }
+            DiscardStagedChanges(screen, hero);
 
             var result = RespecEngine.Apply(hero, refundAttributes, refundFocus);
             Log.Info($"Re-spec applied to {hero.Name}: -{result.RefundedAttributePoints} attribute, -{result.RefundedFocusPoints} focus points.");
@@ -218,11 +224,7 @@ namespace ReSpec
 
         private static void ApplyPerkReset(ScreenBase screen, Hero hero)
         {
-            var developerVm = GetDeveloperVm(screen);
-            if (developerVm != null && developerVm.IsThereAnyChanges())
-            {
-                developerVm.ExecuteReset();
-            }
+            DiscardStagedChanges(screen, hero);
 
             var result = RespecEngine.ResetPerks(hero);
             Log.Info($"Perk reset applied to {hero.Name}: {result.Cleared} cleared, {result.Kept} kept (skill too low).");
@@ -384,3 +386,4 @@ namespace ReSpec
         }
     }
 }
+

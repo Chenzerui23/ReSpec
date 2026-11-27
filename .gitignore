@@ -41,3 +41,6 @@ desktop.ini
 
 # third-party mirror repository (own repo)
 /rts-mirror/
+
+# harness build output
+/tools/ReSpecHarness/bin/
