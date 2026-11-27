@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "backend": "native",
+  "rasterEngine": "libreoffice",
+  "source": "saved",
+  "inputPath": "D:\\deepseek\\out\\多PDF词项空间位置检索及高亮显示方法及装置_专利技术交底书_v20260907-术语补充.docx",
+  "sourceSha256": "e9438a4bb9b937e91c8f30711e510a63210ad87154e9d8c863f27edbafeb748a",
+  "dpi": 144,
+  "pageCount": 29,
+  "images": [
+    {
+      "index": 1,
+      "page": 1,
+      "path": "D:\\deepseek\\.dsh-office-326a4e5c9fb74a88bd51edee94678bb7\\render\\page-0001.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 246066
+    },
+    {
+      "index": 2,
+      "page": 2,
+      "path": "D:\\deepseek\\.dsh-office-326a4e5c9fb74a88bd51edee94678bb7\\render\\page-0002.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 206911
+    }
+  ],
+  "missingFonts": []
+}

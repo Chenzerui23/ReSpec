@@ -1,0 +1,47 @@
+﻿style: Table Grid
+--- row 0 height None
+  cell 0 width 1377315 valign None paras 1
+    p 0 style Normal align CENTER (1) runs 1
+      run '术语' bold True size None name None rPr <w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/of
+  cell 1 width 3890645 valign None paras 1
+    p 0 style Normal align CENTER (1) runs 1
+      run '解释' bold True size None name None rPr <w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/of
+--- row 1 height None
+  cell 0 width 1377315 valign None paras 1
+    p 0 style Normal align None runs 1
+      run 'PDF' bold None size None name None rPr <w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/of
+  cell 1 width 3890645 valign None paras 1
+    p 0 style Normal align None runs 4
+      run '一种可携带文件格式，' bold None size None name None rPr <w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/of
+      run '用于以一种独立于应用程序、硬件、操作' bold None size None name None rPr <w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/of
+      run '，' bold None size None name None rPr <w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/of
+      run '通常不可编辑，内容包括文本、图片等' bold None size None name None rPr <w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/of
+--- row 2 height None
+  cell 0 width 1377315 valign None paras 1
+    p 0 style Normal align None runs 1
+      run '全文检索' bold None size None name None rPr <w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/of
+  cell 1 width 3890645 valign None paras 1
+    p 0 style Normal align None runs 4
+      run '全文检索是将存储于数据库中整' bold None size None name None rPr <w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/of
+      run '段文本' bold None size None name None rPr <w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/of
+      run '、整篇文章中的任意内容信息查找出来的' bold None size None name None rPr <w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/of
+      run '。' bold None size None name None rPr <w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/of
+--- row 3 height None
+  cell 0 width 1377315 valign None paras 1
+    p 0 style Normal align None runs 1
+      run '倒排索引' bold None size None name None rPr <w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/of
+  cell 1 width 3890645 valign None paras 1
+    p 0 style Normal align None runs 3
+      run '源于实际应用中需要根据属性的值来查找' bold None size None name None rPr <w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/of
+      run '，' bold None size None name None rPr <w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/of
+      run '这种索引表中的每一项都包括一个属性值' bold None size None name None rPr <w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/of
+--- row 4 height None
+  cell 0 width 1377315 valign None paras 1
+    p 0 style Normal align None runs 1
+      run 'OCR' bold None size None name None rPr <w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/of
+  cell 1 width 3890645 valign None paras 1
+    p 0 style Normal align None runs 2
+      run '指电子设备（例如扫描仪或数码相机）检' bold None size None name None rPr <w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/of
+      run '。' bold None size None name None rPr <w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/of
+tblPr: <w:tblPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmln
+lastrow xml: <w:tr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/cha

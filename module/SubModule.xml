@@ -1,9 +1,9 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Module xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/BUTR/Bannerlord.XmlSchemas/master/SubModule.xsd">
   <Id value="ReSpec" />
-  <Name value="ReSpec - 角色洗点 / Character Respec" />
-  <Version value="v1.4.4" />
+  <Name value="ReSpec - Character Respec" />
+  <Version value="v1.4.5" />
   <DefaultModule value="false" />
   <ModuleCategory value="Singleplayer" />
   <ModuleType value="Community" />
@@ -15,7 +15,7 @@
   </DependedModules>
   <SubModules>
     <SubModule>
-      <Name value="ReSpec" />
+      <Name value="ReSpec - Character Respec" />
       <DLLName value="ReSpec.dll" />
       <SubModuleClassType value="ReSpec.SubModule" />
       <Tags />
