@@ -1,16 +1,15 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Tasks>
+﻿<Tasks>
   <CreateItem />
   <UpdateItem>
-    <ModuleFolder Value="D:\Steam\steamapps\common\Mount & Blade II Bannerlord\Modules\ReSpec" />
-    <ItemDescription Value="在角色加点界面退回属性点或专精点，也可以重选技能专长。只有当前技能等级足以重新选择的专长才会被清除。适用于骑马与砍杀 2 v1.5.7 单人战役，无需额外安装前置 Mod。&#10;&#10;Refund attribute or focus points from the character screen, or reset perks you can select again at your current skill level. For Bannerlord v1.5.7 singleplayer. No additional mods required." />
+    <ModuleFolder Value="D:\Steam\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\ReSpec" />
+    <ItemDescription Value="ReSpec - Character Respec. Refund invested attribute/focus points while keeping perk bonuses, re-pick perks, or rename the character. Bannerlord v1.5.7 singleplayer. No dependencies." />
     <Tags>
       <Tag Value="Utility" />
+      <Tag Value="UI" />
       <Tag Value="Singleplayer" />
       <Tag Value="v1.5.7" />
     </Tags>
-    <Image Value="D:\Steam\steamapps\common\Mount & Blade II Bannerlord\Modules\ReSpec\preview.png" />
-    <Visibility Value="Private" />
+    <Image Value="D:\Steam\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\ReSpec\preview.png" />
+    <Visibility Value="Public" />
   </UpdateItem>
 </Tasks>
-

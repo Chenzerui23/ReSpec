@@ -6,6 +6,7 @@
 - 依赖：**无**。不使用 Harmony，不需要任何前置模块
 - 平台：单人战役
 - 许可证：MIT
+- **Steam 创意工坊**：[ReSpec - Character Respec](https://steamcommunity.com/sharedfiles/filedetails/?id=3846812053)（订阅即安装）
 
 ![界面示意](docs/screenshot.svg)
 
@@ -15,26 +16,43 @@
 
 | 功能 | 说明 |
 | --- | --- |
-| 只洗属性点 | 六项属性全部回到 **1**，多出来的点数退回「未分配属性点」 |
-| 只洗专精点 | 所有技能的专精清零，点数退回「未分配专精点」 |
+| 只洗属性点 | 退回已投入的属性点，保留基础属性和专长赠点 |
+| 只洗专精点 | 退回已投入的专精点，保留专长赠点 |
 | 属性点 + 专精点 | 上面两项一起做 |
 | 改名 | 在角色界面把当前角色的名字改掉（不受「家族成员」限制） |
+| 修复异常数值 | 旧存档属性低于 1 或专精为负数时，菜单显示修复选项 |
 | 重选全部技能专长 | 清掉已选专长（Perk），回界面重新挑。**只清技能等级够、能重新点回来的**；等级不够的会保留，避免永久丢专长 |
 
 **不会改变**：技能等级、技能经验、特质、装备、角色等级。
 
 ## 2. 安装
 
+### 方式 A：Steam 创意工坊（推荐）
+
+1. 打开 [创意工坊页面](https://steamcommunity.com/sharedfiles/filedetails/?id=3846812053)，点 **订阅**。
+2. 启动游戏，在启动器 **Mods** 里勾选 `ReSpec - Character Respec`。
+3. 进游戏，在角色加点界面使用（见第 3 节）。
+
+订阅后 Steam 会把模块下载到
+`...\steamapps\workshop\content\261550\3846812053`，启动器会自动识别；没出现就重启
+Steam 和启动器。
+
+> 工坊版和手动安装版**二选一**。如果 `Modules\ReSpec` 里还放着手动版，启动器会优先加载
+> 本地这份，可能和工坊版版本不一致。
+
+### 方式 B：手动安装
+
 1. 把 `ReSpec` 文件夹整个放到：
    `...\Mount & Blade II Bannerlord\Modules\ReSpec\`
    目录里应当能直接看到 `SubModule.xml`。
-2. 启动器 → **Mods** → 勾选 `ReSpec - 角色洗点 / Character Respec` → 开始游戏。
+2. 启动器 → **Mods** → 勾选 `ReSpec - Character Respec` → 开始游戏。
 
 `ReSpec` 文件夹内容：
 
 ```
 ReSpec/
 ├─ SubModule.xml
+├─ LICENSE
 ├─ preview.png
 ├─ ModuleData/ReSpec/config.xml
 ├─ GUI/Prefabs/ReSpecPanel.xml
@@ -55,6 +73,19 @@ ReSpec/
    - 专长类：专长清空，对应档位重新可选，挑完点「完成」生效。
 
 > 只显示当前有内容可洗的选项：没加过属性点就不会出现「只洗属性点」。
+
+### 常见问题
+
+| 现象 | 处理 |
+| --- | --- |
+| 右上角没有「洗点 ReSpec」按钮 | 按 `F8`；确认启动器已勾选模块；重开角色界面 |
+| 启动器 Mods 列表里没有 ReSpec（工坊版） | 重启 Steam 和启动器；确认已订阅，且 `workshop\content\261550\3846812053` 存在 |
+| 洗点后数值没变 / 界面没刷新 | 关掉角色界面再打开；仍不行请看 `文档\Mount and Blade II Bannerlord\Logs\ReSpec.log` |
+| 和别的 MOD 冲突吗 | 不使用 Harmony，只挂一个独立按钮图层；理论上不冲突。真遇到崩溃，先只留 ReSpec 复现 |
+| 多人游戏能用吗 | 不支持，模块标记为 `Singleplayer` |
+| 会丢技能等级 / 装备吗 | 不会。只退属性点、专精点，清可重选的专长；技能等级、经验、特质、装备、角色等级不变 |
+| 怎么更新 | 工坊版由 Steam 自动更新；手动版替换 `Modules\ReSpec` 后重启启动器 |
+| 怎么卸载 | 取消订阅；启动器取消勾选；如果装过手动版，删除 `Modules\ReSpec` |
 
 ## 4. 配置（可选）
 
@@ -128,29 +159,65 @@ dotnet build .\src\ReSpec\ReSpec.csproj -c Release
 
 ## 8. 发布到 Steam 创意工坊
 
-1. 确认游戏目录下有 `bin\Win64_Shipping_Client\TaleWorlds.MountAndBlade.SteamWorkshop.exe`。
+已发布：<https://steamcommunity.com/sharedfiles/filedetails/?id=3846812053>
+（Item ID `3846812053`，Public，内容 1,005,872 字节）
+
+### 首次发布
+
+1. 确认游戏目录下有 `bin\Win64_Shipping_Client\TaleWorlds.MountAndBlade.SteamWorkshop.exe`，
+   并且 Steam 客户端已登录。
 2. 把 `dist\ReSpec` 复制到 `...\Mount & Blade II Bannerlord\Modules\ReSpec`
    （**不要**同时留在创意工坊目录里，否则游戏会优先加载本地 Modules 版本）。
-3. 第一次发布：编辑 `workshop\ReSpec.Create.xml`，把 `ModuleFolder` 改成上面的绝对路径、`Image` 改成
-   `preview.png` 的绝对路径，然后：
+3. 编辑 `workshop\ReSpec.Create.xml`，把 `ModuleFolder`、`Image` 改成绝对路径。
+   **路径里的 `&` 必须写成 `&amp;`**（例如 `Mount &amp; Blade II Bannerlord`）。
+   **XML 第一行必须是 `<Tasks>`，不要写 `<?xml version="1.0" ...?>` 声明**：
+   实测带声明时上传器会打印 `Starting...` / `Finished...` 后**静默退出**，既不报错也不上传。
+   首次 Create 可以先用短简介，创建成功后再用 `tools\WorkshopItemUpdater` 写完整简介。
+4. 从游戏 `bin\Win64_Shipping_Client` 目录运行：
 
    ```cmd
-   cd /d "...\Mount & Blade II Bannerlord\bin\Win64_Shipping_Client"
-   TaleWorlds.MountAndBlade.SteamWorkshop.exe "D:\path\to\WorkshopCreate.xml"
+   TaleWorlds.MountAndBlade.SteamWorkshop.exe "D:\path\to\ReSpec.Create.xml"
    ```
 
-4. 以后更新：用 `workshop\ReSpec.Update.xml`（填 `ItemId` 和 `ChangeNotes`）重复上一步。
-5. 上传需要 Steam 云开启；`Status: k_EItemUpdateStatusInvalid 0/0` 一般代表已经传完。
+5. 看到 `Item created. Item ID is ...` 和 `Uploading done!` 即成功；
+   `Status: k_EItemUpdateStatusInvalid 0/0` 一般代表已经传完。
+6. 首次上传后到创意工坊页面确认《创意工坊法律协议》、简介、标签和封面。
 
-标签建议：`Utility`、`Singleplayer`、`v1.5.7`。
+### 更新
+
+直接改 `workshop\ReSpec.Update.xml`（已填 ItemId `3846812053`），同样从
+`bin\Win64_Shipping_Client` 运行；**同样不要写 XML 声明**：
+
+```cmd
+TaleWorlds.MountAndBlade.SteamWorkshop.exe "D:\path\to\ReSpec.Update.xml"
+```
+
+如果只想改简介/标签/可见性、不想重新上传内容，可以用
+`tools\WorkshopItemUpdater`（Steamworks.NET）：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\WorkshopItemUpdater\build.ps1
+
+Push-Location "...\Mount & Blade II Bannerlord\bin\Win64_Shipping_Client"
+& "<仓库目录>\tools\WorkshopItemUpdater\bin\UpdateItem.exe" `
+  3846812053 `
+  - `
+  - `
+  "<仓库目录>\docs\workshop-description.bbcode.txt" Public "v1.4.5"
+Pop-Location
+```
+
+工具会写 `Utility`、`UI`、`Singleplayer`、`v1.5.7` 四个标签（Steam Web API 只回读标签数量，
+不返回名字，属正常现象）。详细的 XML 说明见 [workshop/README.md](workshop/README.md)。
 
 ## 9. 目录结构
 
 ```
 .
 ├─ build.ps1                 # 一键编译 + 组装 dist\ReSpec
-├─ module/                   # 模块骨架（SubModule.xml、prefab、封面图、配置）
+├─ module/                   # 模块骨架（SubModule.xml、LICENSE、prefab、封面图、配置）
 │  ├─ SubModule.xml
+│  ├─ LICENSE
 │  ├─ preview.png
 │  ├─ ModuleData/ReSpec/config.xml
 │  └─ GUI/Prefabs/ReSpecPanel.xml
@@ -166,19 +233,23 @@ dotnet build .\src\ReSpec\ReSpec.csproj -c Release
 │     ├─ ReSpecPanelVM.cs    # 悬浮按钮的数据源
 │     └─ RespecPanel.cs      # 图层注入、确认框、界面刷新
 ├─ workshop/                 # 创意工坊上传模板
-└─ docs/                     # 说明图与日志留档
+├─ tools/WorkshopItemUpdater/ # 更新创意工坊简介/标签/内容（Steamworks.NET）
+└─ docs/                     # 说明图、创意工坊简介（.bbcode.txt）、日志留档
 ```
 
 ## 10. English
 
 **ReSpec** adds a *ReSpec* button to the top-right corner of the Bannerlord character development
-screen (press **F8** if the button is not visible). It can refund every spent attribute point
-(attributes go back to 1), every spent focus point (focus goes back to 0), or clear all chosen
-perks so you can pick them again. Skill levels, skill XP, traits and character level are left
-untouched.
+screen (press **F8** if the button is not visible). It can refund invested attribute or focus
+points while keeping perk bonuses, clear perks you can re-pick at your current skill level, or
+rename the current character. Skill levels, skill XP, traits and character level are left
+untouched. If an older save has an attribute below 1 or negative focus, a repair option appears.
 
 Requires Mount & Blade II: Bannerlord **v1.5.7**. No Harmony, no other dependency.
 Build with `.\build.ps1` or `dotnet build src\ReSpec\ReSpec.csproj`.
+
+**Steam Workshop:** <https://steamcommunity.com/sharedfiles/filedetails/?id=3846812053>
+— subscribe to install.
 
 ## 11. 许可
 
@@ -187,17 +258,26 @@ MIT，见 [LICENSE](LICENSE)。
 ## 仓库
 
 - GitHub（主）：https://github.com/Chenzerui23/ReSpec
+- Steam 创意工坊：https://steamcommunity.com/sharedfiles/filedetails/?id=3846812053
 
 ## 12. 更新日志
 
 
+### v1.4.5
+- 模块名改为纯英文，避免启动器显示乱码。
+- 创意工坊封面和简介更新：标出「洗点 ReSpec」「改名 Rename」按钮与 F8 快捷键。
+- 发布到 Steam 创意工坊（Item ID `3846812053`）。
+
 ### v1.4.4
 - 新增「改名 Rename」按钮：在角色界面直接重命名当前角色（走 Hero.SetName），不受原版「家族成员才能改名」的限制。
+
+### v1.4.3
+- 新增「修复异常数值」：校准被旧版洗点 bug 扣坏的属性/专精；补充测试用例。
 
 ### v1.4.2
 - 修复：洗点后再重选专长，会把专长赠送的属性/专精点**重复扣除**（VigorousSmith、StrongSmith、EnduringSmith、WeaponMasterSmith、Durable、Steady、Strong 这批赠点专长），严重时属性会被扣到 0、专精变负数。
 - 修复：洗点误用整个角色面板的 ExecuteReset()，会撤销同一界面里**其他角色**尚未确认的加点；现在只丢弃当前角色的暂存改动。
-- 新增 	ools/ReSpecHarness 测试工程（见第 13 节）。
+- 新增 tools/ReSpecHarness 测试工程（见第 13 节）。
 
 ### v1.4.1
 - 重选专长只清除「技能等级足够、能重新点回来」的专长；等级不够的保留，避免永久丢失。
@@ -207,7 +287,7 @@ MIT，见 [LICENSE](LICENSE)。
 
 ## 13. 测试
 
-	ools/ReSpecHarness 会加载本机 v1.5.7 的游戏程序集与正式构建的 ReSpec.dll，在内存里构造角色并跑真实代码路径：
+tools/ReSpecHarness 会加载本机 v1.5.7 的游戏程序集与正式构建的 ReSpec.dll，在内存里构造角色并跑真实代码路径：
 
 ```powershell
 # 1. 构建模块

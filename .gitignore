@@ -45,6 +45,9 @@ desktop.ini
 # harness build output
 /tools/ReSpecHarness/bin/
 
+# workshop item updater build output
+/tools/WorkshopItemUpdater/bin/
+
 # Messenger lives in its own repository
 /messenger/
 

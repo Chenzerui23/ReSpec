@@ -1,18 +1,17 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<!-- 填入自己对应作品页面地址中 id= 后的数字，写下本次更新内容。 -->
-<Tasks>
+﻿<Tasks>
   <GetItem>
-    <ItemId Value="YOUR_WORKSHOP_ITEM_ID" />
+    <ItemId Value="3846812053" />
   </GetItem>
   <UpdateItem>
-    <ModuleFolder Value="D:\Steam\steamapps\common\Mount & Blade II Bannerlord\Modules\ReSpec" />
-    <ChangeNotes Value="填写本次版本号和改动" />
+    <ModuleFolder Value="D:\Steam\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\ReSpec" />
+    <ChangeNotes Value="v1.4.5：模块名改为纯英文，避免启动器乱码；创意工坊发布。" />
     <Tags>
       <Tag Value="Utility" />
+      <Tag Value="UI" />
       <Tag Value="Singleplayer" />
       <Tag Value="v1.5.7" />
     </Tags>
-    <Image Value="D:\Steam\steamapps\common\Mount & Blade II Bannerlord\Modules\ReSpec\preview.png" />
+    <Image Value="D:\Steam\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\ReSpec\preview.png" />
+    <Visibility Value="Public" />
   </UpdateItem>
 </Tasks>
-

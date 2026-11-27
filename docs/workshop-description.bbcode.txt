@@ -1,0 +1,41 @@
+[b]重置按钮在哪？ / Where is the reset button?[/b]
+战役中按默认键 [b]C[/b] 打开角色页。看[b]右上角[/b]：上面是「洗点 ReSpec」，下面是「改名 Rename」。在角色页按 [b]F8[/b] 也能打开洗点菜单。
+Press [b]C[/b] in campaign to open the character screen. At the [b]upper right[/b], [b]洗点 ReSpec[/b] is the top button and [b]改名 Rename[/b] is directly below it. [b]F8[/b] also opens the respec menu on this screen.
+
+[h2]角色洗点、属性与专精重置、技能专长重选、英雄改名[/h2]
+想把同伴从弓手改练骑兵，或为主角重选锻造专长？ReSpec 可以退回已经投入的属性点和专精点，技能等级与技能经验会保留。适用于《骑马与砍杀 2：霸主》单人战役，游戏版本 v1.5.7，无需额外前置模组。
+
+[b]如何使用[/b]
+订阅后，在启动器的 Mods 页勾选 ReSpec - Character Respec。进入角色页，切到要调整的英雄。
+[list]
+[*][b]上方「洗点 ReSpec」[/b]打开洗点菜单。在角色界面按 [b]F8[/b] 也能打开同一菜单。仅显示当前角色可用的选项。
+[*][b]下方「改名 Rename」[/b]打开独立的改名窗口。输入新名字（1–32 个字符）并确认，即可更改当前角色的名字。
+[/list]
+[b]哪些内容可以重置？[/b]
+[list]
+[*]属性点和专精点可以分别退回，也可以一起退回到未分配点数。洗点保留基础属性与专长赠点。
+[*]重选技能专长（Perk）时，只清除当前技能等级足以重新选择的专长。等级不足以重新选择的专长会保留。
+[*]默认支持主角和同伴洗点。若旧存档中有属性低于 1 或专精为负数，菜单还会显示「修复异常数值」。
+[/list]
+
+[h2]Character respec, attribute and focus reset, perk reset and hero renaming[/h2]
+Retrain a companion for a different role or rethink your hero’s smithing perks. ReSpec refunds invested attribute and focus points while preserving skill levels and XP. Built for Mount & Blade II: Bannerlord singleplayer campaigns on [b]game version v1.5.7[/b]. No additional mods are required.
+
+[b]How to use[/b]
+Subscribe, enable ReSpec - Character Respec in the launcher’s Mods tab and select a hero on the character screen.
+[list]
+[*][b]Top — 洗点 ReSpec.[/b] Click it or press [b]F8[/b] on the character screen to open the respec menu. The menu shows the actions available for the selected hero.
+[*][b]Bottom — 改名 Rename.[/b] Click it to open the separate rename dialog. Enter a name of 1–32 characters and confirm.
+[/list]
+[b]What can you reset?[/b]
+[list]
+[*]Refund attributes, focus points, or both to the unspent pools. Base attributes and bonuses granted by perks are preserved when refunding points.
+[*]Reset eligible perks to choose them again. Perks above your current skill level are kept.
+[*]Player and companion respecs are enabled by default. If an older save contains an attribute below 1 or negative focus, a repair option appears.
+[/list]
+
+[b]关键词 / Search terms[/b]
+骑砍2、霸主、领主、角色洗点、英雄重置、同伴洗点、角色重练、属性加点、专精点返还、技能专长重选、角色改名、同伴改名
+Bannerlord, character respec, hero respec, companion respec, character build, stat reset, attribute reset, focus point refund, perk reset, perk respec, character rename, companion rename
+
+[url=https://github.com/Chenzerui23/ReSpec]源码 / Source code[/url]
