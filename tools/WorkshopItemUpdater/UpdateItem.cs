@@ -4,9 +4,9 @@ using System.Text;
 using System.Threading;
 using Steamworks;
 
-// 维护者工具：更新已发布创意工坊项目的简介 / 标签 / 可见性 / 内容 / 封面。
-// 游戏自带的 TaleWorlds.MountAndBlade.SteamWorkshop.exe 在 v1.5.7 上
-// 对 GetItem / 纯 UpdateItem 路径会静默退出，所以用 Steamworks.NET 直接调用。
+// 维护者工具：更新已发布创意工坊项目的标题 / 简介 / 标签 / 可见性 / 内容 / 封面。
+// 游戏自带上传器要求 XML 第一行是 <Tasks>（带 <?xml?> 声明会静默退出）；
+// 本工具直接调 Steamworks.NET，适合不重传内容的元数据更新。
 class Program
 {
     static bool done;
@@ -20,7 +20,7 @@ class Program
 
     static void Usage()
     {
-        Console.WriteLine("usage: UpdateItem.exe <itemId> <contentFolder|-> <previewImage|-> <descriptionFile|-> <Public|Private|FriendsOnly|-> [changeNote]");
+        Console.WriteLine("usage: UpdateItem.exe <itemId> <contentFolder|-> <previewImage|-> <descriptionFile|-> <Public|Private|FriendsOnly|-> [changeNote] [title]");
     }
 
     static ERemoteStoragePublishedFileVisibility ParseVisibility(string s)
@@ -52,6 +52,7 @@ class Program
         string descriptionFile = args[3] == "-" ? null : args[3];
         string visibility = args[4] == "-" ? null : args[4];
         string changeNote = args.Length > 5 ? args[5] : "update";
+        string title = args.Length > 6 ? (args[6] == "-" ? null : args[6]) : null;
 
         if (!SteamAPI.Init())
         {
@@ -63,6 +64,12 @@ class Program
             new AppId_t(261550),
             new PublishedFileId_t(itemId));
         Console.WriteLine("HANDLE=" + handle.m_UGCUpdateHandle);
+
+        if (title != null)
+        {
+            Console.WriteLine("TITLE_BYTES=" + Encoding.UTF8.GetByteCount(title));
+            Console.WriteLine("SET_TITLE=" + SteamUGC.SetItemTitle(handle, title));
+        }
 
         if (contentFolder != null)
             Console.WriteLine("SET_CONTENT=" + SteamUGC.SetItemContent(handle, contentFolder));

@@ -37,14 +37,15 @@ Push-Location "...\Mount & Blade II Bannerlord\bin\Win64_Shipping_Client"
   - `
   "<仓库目录>\docs\workshop-description.bbcode.txt" `
   Public `
-  "v1.4.5"
+  "v1.4.5" `
+  "ReSpec - 骑马与砍杀2 角色洗点 属性点 专精点 专长 改名 | Bannerlord Character Respec"
 Pop-Location
 ```
 
 参数：
 
 ```
-UpdateItem.exe <itemId> <contentFolder|-> <previewImage|-> <descriptionFile|-> <Public|Private|FriendsOnly|-> [changeNote]
+UpdateItem.exe <itemId> <contentFolder|-> <previewImage|-> <descriptionFile|-> <Public|Private|FriendsOnly|-> [changeNote] [title]
 ```
 
 - `-` 表示跳过该字段（例如只改简介：内容/封面写 `-`）。
