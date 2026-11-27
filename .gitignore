@@ -44,3 +44,6 @@ desktop.ini
 
 # harness build output
 /tools/ReSpecHarness/bin/
+
+# Messenger lives in its own repository
+/messenger/
