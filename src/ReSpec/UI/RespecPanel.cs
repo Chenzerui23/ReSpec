@@ -11,6 +11,7 @@ using TaleWorlds.Core;
 using TaleWorlds.Core.ImageIdentifiers;
 using TaleWorlds.Engine.GauntletUI;
 using TaleWorlds.Library;
+using TaleWorlds.Localization;
 using TaleWorlds.ScreenSystem;
 
 namespace ReSpec
@@ -92,6 +93,75 @@ namespace ReSpec
             }
         }
 
+        /// <summary>Opens the rename dialog for the hero currently shown on the screen.</summary>
+        internal static void OpenRenameDialog(ScreenBase screen)
+        {
+            try
+            {
+                var hero = GetDeveloperVm(screen)?.CurrentCharacter?.Hero;
+                if (hero == null || hero.HeroDeveloper == null)
+                {
+                    Message(Localization.NoHero);
+                    return;
+                }
+
+                var current = hero.Name?.ToString() ?? string.Empty;
+                var data = new TextInquiryData(
+                    Localization.RenameTitle,
+                    Localization.RenamePrompt,
+                    true,
+                    true,
+                    Localization.Confirm,
+                    Localization.Cancel,
+                    text => ApplyRename(screen, hero, text),
+                    null,
+                    false,
+                    text => Tuple.Create(!string.IsNullOrWhiteSpace(text) && text.Trim().Length <= 32, Localization.RenamePrompt),
+                    string.Empty,
+                    current);
+
+                InformationManager.ShowTextInquiry(data, false, false);
+            }
+            catch (Exception exception)
+            {
+                Log.Error("Could not open the rename dialog.", exception);
+                Message(Localization.Failed);
+            }
+        }
+
+        private static void ApplyRename(ScreenBase screen, Hero hero, string text)
+        {
+            try
+            {
+                var name = (text ?? string.Empty).Trim();
+                if (name.Length == 0)
+                {
+                    return;
+                }
+
+                if (name.Length > 32)
+                {
+                    name = name.Substring(0, 32);
+                }
+
+                hero.SetName(new TextObject(name), new TextObject(name));
+
+                var vm = GetDeveloperVm(screen);
+                if (vm != null)
+                {
+                    vm.CurrentCharacterNameText = name;
+                }
+
+                Refresh(screen, hero);
+                Log.Info("Renamed character to '" + name + "'.");
+                Message(string.Format(Localization.RenameDone, name));
+            }
+            catch (Exception exception)
+            {
+                Log.Error("Could not rename the character.", exception);
+                Message(Localization.Failed);
+            }
+        }
         internal static void OpenInquiry(ScreenBase screen)
         {
             try

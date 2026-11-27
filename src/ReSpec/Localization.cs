@@ -7,6 +7,11 @@ namespace ReSpec
     internal static class Localization
     {
         internal const string ButtonText = "洗点 ReSpec";
+        internal const string RenameButtonText = "改名 Rename";
+        internal const string RenameTitle = "重命名角色 Rename character";
+        internal const string RenamePrompt = "输入新的名字（1-32 个字符）：";
+        internal const string RenameDone = "已改名为 {0}。";
+
 
         internal const string InquiryTitle = "洗点 ReSpec";
 
