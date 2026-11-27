@@ -50,3 +50,6 @@ desktop.ini
 
 # P0 probe module
 /messenger-p0/
+
+# DSH runtime artifacts
+.dsh-*/
