@@ -38,7 +38,7 @@ Push-Location "...\Mount & Blade II Bannerlord\bin\Win64_Shipping_Client"
   "<仓库目录>\docs\workshop-description.bbcode.txt" `
   Public `
   "v1.4.5" `
-  "ReSpec - 骑马与砍杀2 角色洗点 属性点 专精点 专长 改名 | Bannerlord Character Respec"
+  "ReSpec - 骑马与砍杀2 角色洗点 重置 属性点 专精点 专长 改名 同伴 | Bannerlord Respec Stats Perks Rename"
 Pop-Location
 ```
 
