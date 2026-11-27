@@ -47,3 +47,6 @@ desktop.ini
 
 # Messenger lives in its own repository
 /messenger/
+
+# P0 probe module
+/messenger-p0/
