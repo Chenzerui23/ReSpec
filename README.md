@@ -1,4 +1,4 @@
-﻿# ReSpec · 骑马与砍杀2 洗点 MOD
+# ReSpec · 骑马与砍杀2 洗点 MOD
 
 > 在**角色加点界面**里把加错的**属性点**、**专精点**退回来重加，或者把选错的**技能专长（Perk）**清掉重选。
 
@@ -183,3 +183,6 @@ Build with `.\build.ps1` or `dotnet build src\ReSpec\ReSpec.csproj`.
 
 MIT，见 [LICENSE](LICENSE)。
 
+## 仓库
+
+- GitHub（主）：https://github.com/Chenzerui23/ReSpec
