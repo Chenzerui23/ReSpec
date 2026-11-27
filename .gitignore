@@ -25,3 +25,6 @@ desktop.ini
 
 # third-party mod downloads (not part of ReSpec)
 /rts/
+
+# AutoEquip lives in its own repository
+/autoequip/

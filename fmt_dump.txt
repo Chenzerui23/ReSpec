@@ -1,0 +1,73 @@
+﻿[] '在银行授信、开户、尽职调查及客户信息维护等业务过程中，客户经'
+    {'style': 'xwc1', 'first_line': None, 'left': None, 'space_before': None, 'space_after': None, 'line_spacing': None, 'align': None}
+    run: '在银行授信、开户、尽职调查及客户信息维护等业务过程' font= None size= None bold= None eastasia= None
+    run: 'PDF' font= None size= None bold= None eastasia= None
+    run: '文件。' font= None size= None bold= None eastasia= None
+
+[] '现有技术方案一：电子卷宗页面分类'
+    {'style': '缺省文本', 'first_line': 309245, 'left': None, 'space_before': None, 'space_after': None, 'line_spacing': 1.5, 'align': None}
+    run: '现有技术方案一：电子卷宗页面分类' font= None size= None bold= True eastasia= None
+
+[] '公开号为CN110826619A的中国专利公开了一种“电子卷'
+    {'style': 'xwc1', 'first_line': None, 'left': None, 'space_before': None, 'space_after': None, 'line_spacing': None, 'align': None}
+    run: '公开号为' font= None size= None bold= None eastasia= None
+    run: 'CN110826619A' font= None size= None bold= None eastasia= None
+    run: '的中国专利公开了一种' font= None size= None bold= None eastasia= None
+    run: '“' font= None size= None bold= None eastasia= None
+
+[] '二、现有技术的缺点是什么（客观评价）？'
+    {'style': '缺省文本', 'first_line': None, 'left': None, 'space_before': None, 'space_after': None, 'line_spacing': 1.5, 'align': None}
+    run: '二、现有技术的缺点是什么（客观评价）？' font= 黑体 size= None bold= True eastasia= 黑体
+
+[] '1. 对PDF和图片采用相同预处理流程时，处理成本较高'
+    {'style': 'xwc1', 'first_line': None, 'left': None, 'space_before': None, 'space_after': None, 'line_spacing': None, 'align': None}
+    run: '1. ' font= None size= None bold= True eastasia= None
+    run: '对' font= None size= None bold= True eastasia= None
+    run: 'PDF' font= None size= None bold= True eastasia= None
+    run: '和图片采用相同预处理流程时，处理成本较高' font= None size= None bold= True eastasia= None
+
+[] '⑤涉及到附图的，请尽可能提供可编辑模式的版本，例如Visio'
+    {'style': '缺省文本', 'first_line': None, 'left': 228600, 'space_before': None, 'space_after': None, 'line_spacing': 1.5, 'align': None}
+    run: '⑤涉及到附图的，请尽可能提供可编辑模式的版本，例如' font= 黑体 size= 133350 bold= None eastasia= 黑体
+    run: '』' font= None size= 146050 bold= None eastasia= None
+
+[] ''
+    {'style': '缺省文本', 'first_line': 307975, 'left': None, 'space_before': None, 'space_after': None, 'line_spacing': 1.5, 'align': None}
+    run: '' font= None size= None bold= None eastasia= None
+
+[] '五、本发明的关键点和欲保护点'
+    {'style': 'xwc1', 'first_line': 0, 'left': None, 'space_before': None, 'space_after': None, 'line_spacing': None, 'align': None}
+    run: '五、本发明的关键点和欲保护点' font= 黑体 size= None bold= True eastasia= 黑体
+
+[] '1、根据上传文件的文件类型及PDF页数，对PDF文件和独立图'
+    {'style': 'xwc1', 'first_line': None, 'left': None, 'space_before': None, 'space_after': None, 'line_spacing': None, 'align': None}
+    run: '1' font= None size= None bold= None eastasia= None
+    run: '、' font= None size= None bold= None eastasia= None
+    run: '根据上传文件的文件类型及' font= None size= None bold= None eastasia= None
+    run: 'PDF' font= None size= None bold= None eastasia= None
+
+[] '9、当任一分类接口调用失败时，按照分类任务标识对失败任务进行'
+    {'style': 'xwc1', 'first_line': None, 'left': None, 'space_before': None, 'space_after': None, 'line_spacing': None, 'align': None}
+    run: '9' font= None size= None bold= None eastasia= None
+    run: '、' font= None size= None bold= None eastasia= None
+    run: '当任一分类接口调用失败时，按照分类任务标识对失败任' font= None size= None bold= None eastasia= None
+
+[] '六、与第一条所述的最好的现有技术相比，本发明有何优点（简单介'
+    {'style': 'xwc1', 'first_line': 0, 'left': None, 'space_before': None, 'space_after': None, 'line_spacing': None, 'align': None}
+    run: '六、与第一条所述的最好的现有技术相比，本发明有何优' font= 黑体 size= None bold= True eastasia= 黑体
+
+[] '与第一条所述的电子卷宗页面分类、文档图片分类及多类型文件分类'
+    {'style': 'xwc1', 'first_line': None, 'left': None, 'space_before': None, 'space_after': None, 'line_spacing': None, 'align': None}
+    run: '与第一条所述的电子卷宗页面分类、文档图片分类及多类' font= None size= None bold= None eastasia= None
+
+[] '八、本发明是否经过实验、模拟、使用而证明可行，结果如何？ '
+    {'style': 'xwc1', 'first_line': 0, 'left': None, 'space_before': None, 'space_after': None, 'line_spacing': None, 'align': None}
+    run: '八、本发明是否经过实验、模拟、使用而证明可行，结果' font= 黑体 size= None bold= True eastasia= 黑体
+    run: ' ' font= None size= 133350 bold= None eastasia= None
+
+=== style xwc1 ===
+None 152400 269875 1.5 None
+=== style 缺省文本 ===
+None 152400 None None None
+=== sectPr / numbering info ===
+<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlform
