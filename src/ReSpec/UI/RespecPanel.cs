@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -116,8 +116,9 @@ namespace ReSpec
                 var focusPoints = CountRefundableFocusPoints(hero);
                 var reselectablePerks = CountReselectablePerks(hero);
                 var selectedPerks = CountSelectedPerks(hero);
+                var invalidValues = RespecEngine.CountInvalidValues(hero);
 
-                if (attributePoints == 0 && focusPoints == 0 && reselectablePerks == 0)
+                if (attributePoints == 0 && focusPoints == 0 && reselectablePerks == 0 && invalidValues == 0)
                 {
                     Message(selectedPerks > 0 ? Localization.SkillLevelTooLow : Localization.NoPoints);
                     return;
@@ -146,6 +147,12 @@ namespace ReSpec
                 {
                     options.Add(new InquiryElement("perk_all", Localization.OptionPerkAll, default(ImageIdentifier),
                         true, Localization.OptionPerkAllHint));
+                }
+
+                if (invalidValues > 0)
+                {
+                    options.Add(new InquiryElement("repair", Localization.OptionRepair, default(ImageIdentifier),
+                        true, Localization.OptionRepairHint));
                 }
 
                 var data = new MultiSelectionInquiryData(
@@ -185,6 +192,12 @@ namespace ReSpec
                     return;
                 }
 
+                if (choice == "repair")
+                {
+                    ApplyRepair(screen, hero);
+                    return;
+                }
+
                 var refundAttributes = choice == "attributes" || choice == "all";
                 var refundFocus = choice == "focus" || choice == "all";
 
@@ -220,6 +233,14 @@ namespace ReSpec
             Refresh(screen, hero);
 
             Message(string.Format(Localization.Done, result.RefundedAttributePoints, result.RefundedFocusPoints));
+        }
+
+        private static void ApplyRepair(ScreenBase screen, Hero hero)
+        {
+            var fixes = RespecEngine.RepairInvalidValues(hero);
+            Log.Info($"Repair applied to {hero.Name}: {fixes} invalid value(s) normalized.");
+            Refresh(screen, hero);
+            Message(string.Format(Localization.RepairDone, fixes));
         }
 
         private static void ApplyPerkReset(ScreenBase screen, Hero hero)

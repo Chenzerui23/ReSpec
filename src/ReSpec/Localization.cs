@@ -33,6 +33,10 @@ namespace ReSpec
         internal const string NoHero = "没有找到当前查看的角色。 (No character selected.)";
         internal const string CompanionBlocked = "配置里关闭了同伴洗点，请切换到主角。(Companions are disabled in config.xml.)";
         internal const string Done = "洗点完成：返还 {0} 属性点、{1} 专精点。 (Refunded {0} attribute / {1} focus points.)";
+        internal const string OptionRepair = "修复异常数值 Repair invalid values";
+        internal const string OptionRepairHint =
+            "检测到属性低于 1 或专精为负数（旧版洗点 bug 造成），点此项可免费校准回正常值。已清掉的专长无法自动恢复，请回界面重选。";
+        internal const string RepairDone = "已修复 {0} 处异常数值。(Repaired {0} invalid value(s).)";
         internal const string PerksDone = "已清掉 {0} 个专长，{1} 个因技能等级不足已保留。 (Cleared {0} perks, kept {1} that cannot be re-picked yet.)";
         internal const string SkillLevelTooLow = "已选专长对应的技能等级都不够，清掉就选不回来了，所以没有可重选的专长。先练级再来。(Skill level too low to re-pick any perk.)";
         internal const string Failed = "洗点失败，详情见 Logs\\ReSpec.log。 (ReSpec failed, see Logs\\ReSpec.log.)";

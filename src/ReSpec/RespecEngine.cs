@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using TaleWorlds.CampaignSystem;
@@ -151,6 +151,91 @@ namespace ReSpec
         /// re-select. Permanent bonuses of kept perks are re-applied, because Hero.ClearPerks()
         /// removes them for every perk it touches.
         /// </summary>
+        /// <summary>
+        /// Counts values the double-deduction bug could have corrupted: attributes below the
+        /// baseline, negative focus, negative unspent pools.
+        /// </summary>
+        internal static int CountInvalidValues(Hero hero)
+        {
+            if (hero?.HeroDeveloper == null)
+            {
+                return 0;
+            }
+
+            var invalid = 0;
+            foreach (var attribute in Attributes.All)
+            {
+                if (hero.GetAttributeValue(attribute) < MinimumAttributeValue)
+                {
+                    invalid++;
+                }
+            }
+
+            foreach (var skill in Skills.All)
+            {
+                if (hero.HeroDeveloper.GetFocus(skill) < 0)
+                {
+                    invalid++;
+                }
+            }
+
+            if (hero.HeroDeveloper.UnspentAttributePoints < 0 || hero.HeroDeveloper.UnspentFocusPoints < 0)
+            {
+                invalid++;
+            }
+
+            return invalid;
+        }
+
+        /// <summary>
+        /// Repairs the values above without charging the hero any points. Perk choices that were
+        /// already cleared cannot be restored automatically; the player re-picks them in the
+        /// character screen.
+        /// </summary>
+        internal static int RepairInvalidValues(Hero hero)
+        {
+            if (hero?.HeroDeveloper == null)
+            {
+                return 0;
+            }
+
+            var developer = hero.HeroDeveloper;
+            var fixes = 0;
+
+            foreach (var attribute in Attributes.All)
+            {
+                var value = hero.GetAttributeValue(attribute);
+                if (value < MinimumAttributeValue)
+                {
+                    developer.AddAttribute(attribute, MinimumAttributeValue - value, checkUnspentPoints: false);
+                    fixes++;
+                }
+            }
+
+            foreach (var skill in Skills.All)
+            {
+                var focus = developer.GetFocus(skill);
+                if (focus < 0)
+                {
+                    developer.AddFocus(skill, -focus, checkUnspentFocusPoints: false);
+                    fixes++;
+                }
+            }
+
+            if (developer.UnspentAttributePoints < 0)
+            {
+                developer.UnspentAttributePoints = 0;
+                fixes++;
+            }
+
+            if (developer.UnspentFocusPoints < 0)
+            {
+                developer.UnspentFocusPoints = 0;
+                fixes++;
+            }
+
+            return fixes;
+        }
         internal static PerkResetResult ResetPerks(Hero hero)
         {
             if (hero == null)

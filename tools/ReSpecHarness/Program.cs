@@ -65,6 +65,7 @@ internal static class Program
         Scenario("Apply refunds bought attribute/focus points", TestApplyBaseline);
         Scenario("Apply is idempotent", TestApplyTwice);
         Scenario("Apply keeps perk-granted points out of the refund", TestPerkGrantedBonus);
+        Scenario("Repair normalizes corrupted values", TestRepair);
 
         Console.WriteLine(_failures == 0 ? "RESULT: ALL PASSED" : "RESULT: " + _failures + " FAILED");
         return _failures == 0 ? 0 : 1;
@@ -176,6 +177,22 @@ internal static class Program
         Expect(1, hero.HeroDeveloper.UnspentFocusPoints, "unspent focus");
         return "perk-granted points stay with the stat, no double deduction";
     }
+    private static string TestRepair()
+    {
+        var hero = BuildHero(vigor: 0, control: 1, oneHandedFocus: -2, twoHandedFocus: 0);
+        var repair = _engine.GetMethod("RepairInvalidValues", All);
+        var count = _engine.GetMethod("CountInvalidValues", All).Invoke(null, new object[] { hero });
+        Expect(2, (int)count, "invalid values detected");
+
+        var fixes = (int)repair.Invoke(null, new object[] { hero });
+        var attributes = (PropertyOwner<CharacterAttribute>)Get(hero, "_characterAttributes");
+        var focuses = (PropertyOwner<SkillObject>)Get(hero.HeroDeveloper, "_newFocuses");
+
+        Expect(2, fixes, "two values repaired");
+        Expect(1, attributes.GetPropertyValue(Attribute(0)), "vigor 0 -> 1");
+        Expect(0, focuses.GetPropertyValue(_skills[0]), "focus -2 -> 0");
+        return "attributes and negative focus repaired";
+    }
     // ---------------------------------------------------------------- helpers
 
     private static Hero BuildHero(int vigor, int control, int oneHandedFocus, int twoHandedFocus)
@@ -227,12 +244,12 @@ internal static class Program
         Set(developer, "Hero", hero);
         Set(developer, "_skillXps", new Dictionary<PropertyObject, float>());
         var focuses = new PropertyOwner<SkillObject>();
-        if (oneHandedFocus > 0)
+        if (oneHandedFocus != 0)
         {
             focuses.SetPropertyValue(skills[0], oneHandedFocus);
         }
 
-        if (twoHandedFocus > 0)
+        if (twoHandedFocus != 0)
         {
             focuses.SetPropertyValue(skills[1], twoHandedFocus);
         }
