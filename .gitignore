@@ -56,3 +56,6 @@ desktop.ini
 
 # DSH runtime artifacts
 .dsh-*/
+
+# RoyalFiefVote lives in its own repository
+/royalfiefvote/
